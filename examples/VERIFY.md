@@ -80,4 +80,5 @@ ffprobe -v error -select_streams v:0 -show_entries stream=width,height \
   돌려보지 않았습니다. 코드는 Windows를 고려해 작성했습니다(맑은 고딕 글꼴 탐색, 콘솔 utf-8 출력 강제).
 - shorts의 음성 단계(선택 환경변수 + edge-tts): 외부 음성 서비스 상태에 좌우되어 이번 검증에서 실행하지
   않았습니다. 음성 없이 자막만으로 최종 영상을 만들었습니다(위 결과).
-- GitHub에서 Mermaid 구조도 렌더링: 저장소가 아직 비공개라 공개 페이지에서의 실제 렌더링은 확인 전입니다.
+- GitHub에서 Mermaid 구조도 렌더링: 2026-12-21 공개 저장소·Pages 게시 뒤 공개 페이지 HTTP 200과 저장된
+  `docs/assets/mermaid.min.js` 로드를 확인했습니다. Mermaid 그림의 브라우저 시각 렌더는 재확인 전입니다.
