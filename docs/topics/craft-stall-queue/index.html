@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>좌판 사이트 — 좌석 5석과 대기열 — AI로 같이 만들기</title>
+<meta name="description" content="좌석 5석 + FIFO 대기열 + 자동 승급">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../" class="current">주제</a><a href="../../examples/">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>수공예 좌판 사이트 — 좌석 5석과 대기열 (craft-stall-queue)</h1><p>사진으로 그릇을 보고 고르는 오프라인 좌판(팝업)을 위한 작은 웹사이트 구조입니다. 한 번에 들어올 수 있는 손님 수를 좌석 5개로 제한하고, 가득 차면 대기열에 줄을 세우고, 누군가 나가면 다음 순번이 자동으로 입장합니다 — 붐비는 매장의 번호표 시스템을 웹으로 만든 것입니다.</p><section class="summary-sheet"><h2>프로젝트 요약표</h2><div class="table-wrap"><table class="summary-table"><tbody><tr><th scope="row">제목</th><td>좌판 사이트 — 좌석 5석과 대기열</td></tr><tr><th scope="row">한 줄 개요</th><td>손님 도착·체류 시나리오를 넣으면 좌석 5석과 대기열이 자동으로 승급되는 타임라인이 나옵니다.</td></tr><tr><th scope="row">설명</th><td>사진으로 그릇을 보고 고르는 오프라인 좌판을 위한 작은 웹사이트 구조입니다. 한 번에 들어올 수 있는 손님 수를 좌석 5개로 제한하고, 가득 차면 대기열에 순번을 저장해 줄을 세웁니다. 누군가 나가면 대기열 맨 앞 사람을 자동으로 입장시키고, 입장·퇴장·대기 시간을 타임라인으로 남겨 정원 관리가 실제로 도는지 확인합니다.</td></tr><tr><th scope="row">이런 분께</th><td>① 팝업·좌판·소규모 매장의 동시 입장 제한을 웹으로 만들고 싶은 사장님 ② 대기열·정원 관리 로직을 배우고 싶은 입문자 ③ 예약·번호표 서비스 구조를 만들어 보고 싶은 분</td></tr><tr><th scope="row">결과물</th><td>방문자 9명·52분 시나리오의 대기열 타임라인(timeline.txt), 타임라인·요약 화면(result.png)</td></tr><tr><th scope="row">필요한 것</th><td>필수 — 노트북(Windows 또는 macOS)과 충전기 · 내 가게의 좌석 수와 손님 방문·체류 패턴(대략의 도착 시각과 머무는 시간) · 수업 중 AI 도구는 강의용 계정으로 진행합니다(별도 구독 없이 시작) · 필요한 도구 설치는 수업에서 같이 합니다 · 선택 — 수업 뒤 혼자 이어가려면 본인 AI 구독 하나 · 실제 웹 화면·예약·결제를 붙일 때 쓰는 도메인·결제 서비스 계정 · GitHub 계정(없으면 수업에서 같이 만듭니다)</td></tr><tr><th scope="row">예상 비용</th><td>수업 당일 추가 비용 0원(AI 도구는 강의용 계정으로 진행). 수업 뒤 혼자 이어가려면 AI 구독 월 $20 안팎.</td></tr><tr><th scope="row">난이도</th><td>초급 — 큐와 상태 관리 개념만 알면 되고, 좌석 수는 CAPACITY 값 하나로 바뀝니다.</td></tr><tr><th scope="row">3시간 범위</th><td>연습 예제로 흐름을 본 뒤, 구매자 가게의 좌석 수와 방문 패턴으로 좌석이 차고 대기가 순서대로 승급되는 타임라인을 완성합니다. 완성 기준: 입장·대기·승급이 기록된 타임라인 파일이 내 컴퓨터에 남는다. 수업이 끝나기 전에 결과물을 구매자 본인의 git 저장소에 올리고, 강의용 계정은 로그아웃합니다.</td></tr><tr><th scope="row">그다음 단계</th><td>본인 AI 구독을 하나 만들고, 수업에서 올려 둔 git 저장소를 받아 그대로 이어서 만듭니다. 그 뒤 실제 웹 화면과 예약 폼을 붙이고, 순번·예상 대기 시간을 손님에게 보여 줍니다.</td></tr><tr><th scope="row">배우는 개념</th><td>입장 세션(좌석 제한), 대기열(FIFO), 승급, 홀드, 운영 알림</td></tr><tr><th scope="row">주의할 점</th><td>판매 사진의 저작권·초상권을 사람이 올리기 전에 확인합니다. 결제·환불처럼 되돌리기 어려운 일은 최종 승인을 사람이 합니다. 대기열이 길어지지 않도록 순번·예상 대기 시간을 보여 주는 것이 좋습니다.</td></tr><tr><th scope="row">구성도·예시</th><td>아래 구성도, <code>sample/timeline.txt</code>(타임라인), <code>sample/result.png</code></td></tr></tbody></table></div></section><h2>실제 시스템 구성도</h2><p>실제 운영 중인 좌판 사이트의 구조를 일반화한 것입니다. 작은 버전은 이 가운데 "좌판 입장 + 대기열" 블록만 떼어내 흉내 봅니다.</p><div class="diagram"><pre class="mermaid">flowchart TB
+    v["손님 (모바일 웹)"] --&gt;|"사이트 접속"| enter["좌판 입장&lt;br&gt;좌석 5석 · 입장 세션"]
+    enter --&gt;|"좌석이 찼을 때"| queue["대기열&lt;br&gt;순번 저장 · 다음 입장 승급"]
+    enter --&gt;|"입장 후"| pick["픽·그릇·홀드&lt;br&gt;사진 보고 담기"]
+    pick --&gt;|"주문"| pay["주문·결제&lt;br&gt;결제 완료 기록"]
+    pick --&gt;|"찍은 사진"| photo["사진 정리 파이프라인&lt;br&gt;분류·업로드"]
+    pay &amp; queue &amp; photo --&gt;|"입장·결제·이상 상황"| alert["운영 알림&lt;br&gt;사업자에게"]</pre></div><div class="table-wrap"><table><thead><tr><th>블록</th><th>하는 일</th></tr></thead><tbody><tr><td>손님 (모바일 웹)</td><td>폰으로 접속해 좌판 페이지를 연다</td></tr><tr><td>좌판 입장</td><td>좌석 5석 안에서만 활동 세션을 연다 — 정원 관리의 핵심</td></tr><tr><td>대기열</td><td>좌석이 찼을 때 순번을 저장하고, 빠진 자리에 맨 앞 사람을 승급시킨다</td></tr><tr><td>픽·그릇·홀드</td><td>사진을 보고 그릇을 담아 두고(홀드), 다른 손님이 같은 그릇을 못 담게 한다</td></tr><tr><td>주문·결제</td><td>담은 그릇을 주문하고 결제 완료를 기록한다</td></tr><tr><td>사진 정리 파이프라인</td><td>판매용 사진을 자동 분류·업로드해 손님이 볼 화면을 최신으로 유지한다</td></tr><tr><td>운영 알림</td><td>입장·결제·비정상 상황을 사업자에게 알려준다</td></tr></tbody></table></div><h2>만들어진 결과물</h2><p>방문자 9명이 52분 동안 오가는 시나리오를 돌린 결과 — 좌석 5석이 채워지고, 4명이 대기열에 줄 섰다가, 퇴장 때마다 맨 앞 사람이 입장한 타임라인입니다. 최장 대기는 19분이었습니다.</p><p><img src="sample/result.png" alt="좌판 대기열 타임라인" loading="lazy"></p><ul><li><a href="sample/timeline.txt">sample/timeline.txt</a> — 전체 타임라인과 요약</li><li>시나리오(도착·체류 시간)는 <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/craft-stall-queue/data/visitors.csv">data/visitors.csv</a>에서 바꿔 볼 수 있습니다.</li></ul><h2>코드 (git)</h2><ul><li>작은 버전: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/craft-stall-queue/run.py">run.py</a> — 좌석 상태, 대기열 큐, 다음 입장 승급 규칙. 좌석 수는 <code>CAPACITY</code>(5)</li><li>테스트: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/tests/test_topic_craft_stall_queue.py">../../tests/test_topic_craft_stall_queue.py</a></li><li>실행(저장소 맨 위에서): <code>python3 topics/craft-stall-queue/run.py</code></li></ul><h2>홈페이지</h2><p>실제 좌판 사이트: <a href="https://luck-turtle.vercel.app">https://luck-turtle.vercel.app</a></p><h2>꼭 알아야 할 개념</h2><ol><li><strong>입장 세션(좌석 제한)</strong> — 동시 접속자를 정원 안으로만 허용하는 방식. 서버 부담과 현장 혼잡을 같이 줄입니다.</li><li><strong>대기열(FIFO)</strong> — 먼저 줄 선 사람이 먼저 들어간다. 순번을 저장해 두는 게 핵심입니다.</li><li><strong>승급(promote)</strong> — 좌석이 비는 순간 대기열 맨 앞 사람을 자동으로 입장시키는 규칙.</li><li><strong>홀드(hold)</strong> — 담아 둔 그릇에 일정 시간 소유권을 부여해 이중 판매를 막는 장치.</li><li><strong>운영 알림</strong> — 결제 완료·이상 상황을 사람에게 알려, 문제를 빨리 알아차리게 한다.</li></ol><h2>주의할 점</h2><ul><li>판매 사진에는 저작권·초상권 문제가 없는지 사람이 올리기 전에 확인해야 합니다.</li><li>결제·환불은 되돌리기 어려운 일이므로 최종 승인은 사람이 하는 구조로 둡니다.</li><li>대기열이 길어지면 기다리다 가는 손님이 늘어납니다 — 순번·예상 대기 시간을 보여주는 것이 좋습니다.</li></ul><section class="artifacts"><h2>샘플 파일 (sample/)</h2><p class="muted">작은 버전을 돌려 나온 결과물 사본입니다. 그림은 바로, 영상은 플레이어로, 문서·데이터는 링크와 짧은 미리보기로 봅니다.</p><div class="artifact-grid"><div class="artifact"><img src="sample/result.png" alt="result.png" loading="lazy"><div class="body"><a href="sample/result.png">result.png</a> <span class="muted">185178 B</span></div></div><div class="artifact"><div class="body"><a href="sample/timeline.txt">timeline.txt</a> <span class="muted">1221 B</span><pre class="snippet"># 좌판 대기열 시뮬레이션 타임라인 (좌석 5개, 모의 실행)
+
+  0분  손님-1 입장 — 좌석 1/5
+  2분  손님-2 입장 — 좌석 2/5
+  4분  손님-3 입장 — 좌석 3/5
+  6분  손님-4 입장 — 좌석 4/5
+  8분  손님-5 입장 — 좌석 5/5
+ 10분  손님-6 대기열 참가 — 1번째 (좌석 5/5)
+ 12분  손님-7 대기열 참가 — 2번째 (좌석 5/5)
+ 14분  손님-8 대기열 참가 — 3번째 (좌석 5/5)
+ 16분  손님-9 대기열 참가 — 4번째 (좌석 5/5)
+ 19분  손님-3 퇴장 — 좌석 4/5
+…</pre></div></div></div></section><nav class="pager"><a href="../paper-trading-bot/">← 모의 매매 봇</a><a href="../receipt-review/">영수증 리뷰 초안 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

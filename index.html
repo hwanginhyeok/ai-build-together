@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI로 같이 만들기</title>
+<meta name="description" content="AI 도구로 '내가 만들고 싶은 것 하나'를 같이 만드는 1:1 수업의 강의자료와 예제. 전부 공개.">
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#ffffff; --ink:#1a1f2e; --sub:#5b6472; --line:#d7dde6;
+    --soft:#f2f5f9; --accent:#1d4ed8; --accent-soft:#e8eefc;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Segoe UI,sans-serif;
+    line-height:1.65;
+  }
+  .wrap{ max-width:860px; margin:0 auto; padding:64px 24px; }
+  .kicker{ font-size:14px; font-weight:700; letter-spacing:.14em; color:var(--accent); text-transform:uppercase; margin-bottom:12px; }
+  h1{ font-size:40px; font-weight:850; letter-spacing:-.02em; margin-bottom:14px; }
+  .lead{ font-size:18px; color:var(--sub); margin-bottom:36px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  a.tile{ display:block; background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:20px 22px; text-decoration:none; color:var(--ink); }
+  a.tile:hover{ border-color:var(--accent); }
+  a.tile h2{ font-size:19px; font-weight:800; margin-bottom:6px; color:var(--accent); }
+  a.tile p{ font-size:14.5px; color:var(--sub); }
+  .mono{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; }
+  .note{ margin-top:36px; font-size:14px; color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">1:1 수업 · 공개 자료</div>
+  <h1>AI로 같이 만들기</h1>
+  <p class="lead">AI 도구로 "내가 만들고 싶은 것 하나"를 같이 만드는 1:1 수업의 자료 모음. 강의 슬라이드, 유형별 예제, 출처까지 전부 공개합니다.</p>
+  <div class="grid">
+    <a class="tile" href="slides/">
+      <h2>개념 슬라이드 <span class="mono">slides/</span></h2>
+      <p>브라우저에서 바로 보는 웹 슬라이드 54장. AI 산업 다섯 층 · LLM 작동 원리 · 모델 호출 방법 · 회사·가격 · 주제 12선 · 9부 내 도구 상자(git·업무 카드·업무판). 발표자 노트 포함(<span class="mono">slides/notes.md</span>).</p>
+    </a>
+    <a class="tile" href="topics/">
+      <h2>주제 12선 + 도구 상자 <span class="mono">topics/</span></h2>
+      <p>실제로 만들어 운영하는 시스템 12개와 9부 내 도구 상자 — 시스템 구성도, 명령 한 줄로 돌아가는 작은 버전, 결과물 사본(<span class="mono">sample/</span>).</p>
+    </a>
+    <a class="tile" href="examples/">
+      <h2>유형별 예제 <span class="mono">examples/</span></h2>
+      <p>웹 서비스 · 나만의 앱 · 자동화 · 쇼츠 생성 — 각 유형의 구조도, 알아야 할 개념, 실행 방법.</p>
+    </a>
+    <a class="tile" href="sources/">
+      <h2>출처 목록 <span class="mono">sources/</span></h2>
+      <p>슬라이드에 쓴 모델 이름·가격·회사 사실의 전체 출처 (URL, 열람일). 미확인 항목도 정직하게 표시.</p>
+    </a>
+  </div>
+  <p class="note">모델·가격 수치는 <strong>2026-12-08</strong> 기준(각 회사 공식 페이지 열람). 키·계정 정보 등 비공개 자료는 이 저장소에 없습니다. 거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p>
+</div>
+</body>
+</html>

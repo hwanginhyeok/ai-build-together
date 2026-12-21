@@ -1,0 +1,5 @@
+*   93a00bd (HEAD -> main) merge(c01): merge board bell card
+|\  
+| * 27def35 (feat/c01-board-bell) feat(c01): add bell summary with secret check
+|/  
+* 6e2a7ec chore: init demo repo

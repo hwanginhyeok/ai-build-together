@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지출 기록 앱 — AI로 같이 만들기</title>
+<meta name="description" content="나만 쓰는 도구 — 터미널 명령">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../../topics/">주제</a><a href="../" class="current">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>예제 2. 나만 쓰는 지출 기록 앱 (personal-app)</h1><h2>무엇을 만드나</h2><p>터미널에서 명령 한 줄로 지출을 기록하고 합계를 보는, 나만을 위한 작은 프로그램을 만듭니다. 서버도, 설치도, 인터넷도 필요 없고 기록은 내 컴퓨터의 <code>data/expenses.json</code> 파일 하나에만 쌓입니다. 지출 대신 매일의 습관 기록, 독서 기록, 운동 기록도 같은 방식으로 만들 수 있습니다.</p><h2>구조도</h2><div class="diagram"><pre class="mermaid">flowchart TB
+    me["나&lt;br&gt;(터미널)"] --&gt;|"add 12000 점심"| app["app.py"]
+    app --&gt;|"기록 읽기·추가"| data["data/expenses.json"]
+    app --&gt;|"목록·합계 출력"| me</pre></div><p>상자 이름은 실제 파일 이름과 같습니다. <code>app.py</code>가 명령을 읽고, <code>data/expenses.json</code>에서 기록을 더하고 빼오며, 결과를 터미널에 글자로 보여줍니다.</p><h2>알아야 할 개념</h2><ol><li>CLI (터미널 프로그램)<ul><li>무엇인가: 창에 명령을 타이핑해서 쓰는 프로그램.</li><li>왜 필요한가: 서버·설치 없이 바로 결과를 보는, 나만 쓰는 도구의 가장 빠른 형태입니다.</li></ul></li><li>명령줄 인자<ul><li>무엇인가: 프로그램 이름 뒤에 붙여 주는 값.</li><li>왜 필요한가: <code>add 12000 점심</code>에서 add, 12000, 점심이 각각 명령과 값으로 전달됩니다.</li></ul></li><li>리스트와 딕셔너리<ul><li>무엇인가: 파이썬의 기본 데이터 꾸러미.</li><li>왜 필요한가: 지출 한 건이 딕셔너리, 그 전체 목록이 리스트입니다.</li></ul></li><li>JSON 저장<ul><li>무엇인가: 데이터를 파일에 그대로 저장하는 방식.</li><li>왜 필요한가: 프로그램을 껐다 켜도 기록이 남습니다.</li></ul></li><li>오늘 날짜 자동 넣기<ul><li>무엇인가: <code>date.today()</code>가 컴퓨터의 오늘 날짜를 알려주는 기능.</li><li>왜 필요한가: 기록마다 날짜를 손으로 적지 않아도 됩니다.</li></ul></li><li>출력 인코딩 (utf-8)<ul><li>무엇인가: 프로그램이 화면에 글자를 내보내는 글자 규칙.</li><li>왜 필요한가: Windows 콘솔에서 한글이 깨지지 않게 utf-8로 맞춥니다.</li></ul></li></ol><h2>AI에게 이렇게 시키면 됩니다</h2><ol><li>뼈대 만들기:<blockquote><p>파이썬 표준 라이브러리만 쓰는 지출 기록 앱을 만들어줘. 터미널에서 <code>python app.py add 12000 점심</code> 처럼 실행하고, 기록은 data/expenses.json 파일에 쌓아줘. 명령은 add(추가), list(전체 목록), total(합계) 세 개.</p></blockquote></li><li>화면 다듬기:<blockquote><p>list는 날짜, 금액(천 단위 콤마), 내용을 한 줄씩 보여주고 맨 아래에 합계도 보여줘. total은 합계와 건수만 보여줘.</p></blockquote></li><li>안내 붙이기:<blockquote><p>금액이 숫자가 아니면 한국어 사용법 안내를 보여주고 종료 코드 2로 끝내줘. Windows에서도 한글이 안 깨지게 표준 출력 인코딩을 utf-8로 맞춰줘.</p></blockquote></li><li>테스트 만들기:<blockquote><p>add_item과 total_amount, 사용법 안내를 검사하는 tests/test_personal_app.py를 만들어줘. 테스트에서는 임시 파일을 쓰게 해줘.</p></blockquote></li></ol><h2>실행 방법</h2><p>macOS (터미널):</p><pre><code class="language-bash">cd examples/personal-app
+python3 app.py add 12000 점심
+python3 app.py list
+python3 app.py total</code></pre><p>Windows (PowerShell):</p><pre><code>cd examples\personal-app
+python app.py add 12000 점심
+python app.py list
+python app.py total</code></pre><ul><li>설치할 패키지가 없습니다(표준 라이브러리만 사용).</li><li>기록은 <code>data/expenses.json</code>에 쌓입니다. 샘플 기록 3건이 들어 있고, 지워도 됩니다.</li><li>테스트(저장소 맨 위에서): <code>python3 -m unittest tests.test_personal_app -v</code></li></ul><h2>다음에 붙일 수 있는 것</h2><ol><li>카테고리(식비/교통비) 붙이고 카테고리별 합계 보기.</li><li>월별 합계 명령 — <code>total 2026-12</code> 처럼 원하는 달만 보기.</li><li>CSV 내보내기 — 엑셀에서 열어 볼 수 있게 저장하기.</li></ol><nav class="pager"><a href="../">← 예제 목록</a><a href="../../topics/">주제 12선 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 산업의 다섯 층 — AI로 같이 만들기</title>
+<meta name="description" content="에너지 → 칩 → 인프라 → 모델 → 애플리케이션. 우리는 맨 위에서 만든다.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../">AI로 같이 만들기</a><nav><a href="../">홈</a><a href="./" class="current">개념</a><a href="../build-types.html">무엇을 만들고 싶은가</a><a href="../topics/">주제</a><a href="../examples/">예제</a><a href="../slides/">슬라이드</a><a href="../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>AI 산업의 다섯 층 — 우리는 맨 위에서 만든다</h1><div class="diagram"><pre class="mermaid">flowchart TB
+    app["5 · 애플리케이션&lt;br&gt;채팅·서비스·에이전트 — 우리가 만드는 층"] --&gt; model["4 · 모델&lt;br&gt;사람들이 'AI'라고 부르는 부분 (LLM 등)"]
+    model --&gt; infra["3 · 인프라&lt;br&gt;데이터센터·클라우드 — 'AI 공장'"]
+    infra --&gt; chip["2 · 칩&lt;br&gt;전기를 계산으로 바꾸는 반도체 (GPU 등)"]
+    chip --&gt; energy["1 · 에너지&lt;br&gt;모든 토큰은 전기에서 나온다"]</pre></div><p>AI를 "챗봇 하나"로 보면 산업의 모습이 잘 안 보입니다. NVIDIA의 젠슨 황은 AI 산업을 <strong>다섯 층의 케이크</strong>로 설명했습니다. 아래에서 위로 올라가며 읽습니다.</p><h2>다섯 층, 아래부터</h2><ul><li><strong>1 · 에너지</strong> — 모든 토큰(모델이 처리하는 글자 조각)은 전기에서 나옵니다. 발전소와 전력망이 맨 아래에 있습니다.</li><li><strong>2 · 칩</strong> — 전기를 계산으로 바꾸는 반도체입니다. GPU가 대표적입니다.</li><li><strong>3 · 인프라</strong> — 칩을 모아 둔 데이터센터와 클라우드입니다. 젠슨 황은 이를 "AI 공장"이라고 불렀습니다.</li><li><strong>4 · 모델</strong> — 우리가 흔히 "AI"라고 부르는 부분입니다. LLM(대규모 언어 모델) 같은 것이 여기에 있습니다.</li><li><strong>5 · 애플리케이션</strong> — 채팅, 서비스, 에이전트처럼 사람이 실제로 쓰는 층입니다. "경제적 가치가 만들어지는 층"입니다.</li></ul><h2>우리의 위치 — 최상층에서 만든다</h2><p>우리가 만드는 것은 웹 서비스든 봇이든 <strong>항상 최상층(애플리케이션)</strong> 입니다. 아래 네 층은 빌려 씁니다.</p><ul><li>개인이 데이터센터를 짓거나 칩을 살 필요가 없습니다. <strong>API 한 줄이면 아래 네 층이 같이 빌려집니다.</strong></li><li>그래서 몇 주 안에 "AI 제품"을 만들 수 있게 되었습니다. 진짜 병목은 돈이 아니라 <strong>목표와 구조</strong>입니다.</li></ul><h2>이 구조가 왜 중요한가</h2><p>"싸게 쓰는 법"은 결국 <strong>이 임대료를 아끼는 기술</strong>입니다. 어떤 일을 비싼 층(강한 모델)에 맡기고 어떤 일을 싼 층(작은 모델)에 맡길지 정하는 것이 다음 개념 페이지들의 주제입니다.</p><p>출처: NVIDIA, "AI Is a 5-Layer Cake" (2026-03-10, blogs.nvidia.com) · 2026-12-17 열람. <a href="../sources/">전체 출처 목록</a></p><nav class="pager"><a href="./">← 개념 목록</a><a href="llm-how-it-works.html">LLM은 어떻게 작동하나 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

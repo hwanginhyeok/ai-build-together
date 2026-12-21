@@ -1,0 +1,28 @@
+{
+  "weights": {"comp": 0.35, "commute": 0.20, "growth": 0.30, "risk": 0.15},
+  "assumptions": {
+    "bonus_payout_rate": 0.5,
+    "year2_raise": 0.0,
+    "weeks_per_year": 48
+  },
+  "offers": {
+    "A": {
+      "label": "오퍼 A",
+      "base": 6400,
+      "bonus_max": 640,
+      "signing": 0,
+      "commute_each_way_min": 55,
+      "onsite_days": 5,
+      "scores": {"comp": 4, "commute": 2, "growth": 5, "risk": 3}
+    },
+    "B": {
+      "label": "오퍼 B",
+      "base": 6000,
+      "bonus_max": 0,
+      "signing": 600,
+      "commute_each_way_min": 35,
+      "onsite_days": 3,
+      "scores": {"comp": 3, "commute": 4, "growth": 2, "risk": 2}
+    }
+  }
+}

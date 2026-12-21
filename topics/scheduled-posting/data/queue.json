@@ -1,0 +1,38 @@
+[
+  {
+    "id": "post-1",
+    "channel": "X",
+    "title": "아침 시장 요약 카드",
+    "body": "간밤 주요 지수와 오늘 체크할 경제 일정 3가지를 한 장으로 정리했습니다.",
+    "status": "approved",
+    "publish_at": "2026-12-08T08:30",
+    "approved_at": "2026-12-07T22:00"
+  },
+  {
+    "id": "post-2",
+    "channel": "블로그",
+    "title": "초보자를 위한 자동화 3단계",
+    "body": "손으로 먼저 해보고, 기록을 남긴 뒤, 반복만 자동화하는 순서를 정리했습니다.",
+    "status": "draft",
+    "publish_at": "2026-12-08T11:00",
+    "approved_at": null
+  },
+  {
+    "id": "post-3",
+    "channel": "쇼츠",
+    "title": "문서 검색 시간 줄이기 팁",
+    "body": "해시가 같은 문서는 다시 색인하지 않아 비용과 시간을 아끼는 방법입니다.",
+    "status": "draft",
+    "publish_at": "2026-12-08T18:00",
+    "approved_at": null
+  },
+  {
+    "id": "post-4",
+    "channel": "X",
+    "title": "주간 뉴스 요약 클립",
+    "body": "두 곳 이상의 기사에서 확인된 숫자만 모아 만든 60초 요약 클립입니다.",
+    "status": "scheduled",
+    "publish_at": "2026-12-09T09:00",
+    "approved_at": "2026-12-07T23:10"
+  }
+]

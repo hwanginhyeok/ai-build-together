@@ -1,0 +1,5 @@
+[
+  {"name": "워커-A", "plan": "무료 플랜 A", "quota_left": 10, "resets": "매주"},
+  {"name": "워커-B", "plan": "무료 플랜 B", "quota_left": 7, "resets": "매주"},
+  {"name": "워커-C", "plan": "무료 플랜 A", "quota_left": 4, "resets": "매주"}
+]

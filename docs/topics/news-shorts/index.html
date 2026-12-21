@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매일 뉴스 쇼츠 파이프라인 — AI로 같이 만들기</title>
+<meta name="description" content="수집 → 2곳 이상 숫자 검증 → 대본 → 세로 영상">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../" class="current">주제</a><a href="../../examples/">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>주제 2. 매일 뉴스 쇼츠 만들기 파이프라인 (news-shorts)</h1><p>기사 여러 개에서 숫자를 모으고, <strong>두 곳 이상의 기사에서 같은 숫자가 확인된 것만</strong> 대본에 넣어 세로 쇼츠 영상 초안까지 한 번에 만드는 파이프라인입니다. AI에게 기사를 통째로 주고 쓰게 두는 대신, 코드가 먼저 사실을 골라 주는 구조가 핵심입니다.</p><section class="summary-sheet"><h2>프로젝트 요약표</h2><div class="table-wrap"><table class="summary-table"><tbody><tr><th scope="row">제목</th><td>매일 뉴스 쇼츠 파이프라인</td></tr><tr><th scope="row">한 줄 개요</th><td>기사 여러 개를 넣으면 두 곳 이상에서 확인된 숫자만으로 세로 쇼츠 영상 초안이 나옵니다.</td></tr><tr><th scope="row">설명</th><td>공개 피드에서 기사를 모아 원문을 보관하고, 같은 숫자가 서로 다른 기사 두 곳 이상에 있을 때만 대본에 넣습니다. 대본의 모든 숫자를 다시 확인한 뒤 카드·음성·세로 영상으로 렌더하고, 사람이 확인한 것만 게시합니다. AI가 숫자를 지어내는 문제를 코드 게이트로 먼저 막는 구조입니다.</td></tr><tr><th scope="row">이런 분께</th><td>① 매일 뉴스를 짧은 영상으로 꾸준히 내고 싶은 1인 크리에이터 ② 숫자가 들어간 콘텐츠의 사실 확인을 자동화하고 싶은 분 ③ 수집→검증→제작 흐름을 직접 만들어 보고 싶은 입문자</td></tr><tr><th scope="row">결과물</th><td>확인된 숫자와 출처 목록(facts.json), 5줄 대본, 1080x1920 카드 5장으로 이은 15초 세로 영상 초안(mp4)</td></tr><tr><th scope="row">필요한 것</th><td>필수 — 노트북(Windows 또는 macOS)과 충전기 · 다룰 뉴스 분야와 즐겨 보는 뉴스 채널·기사 두세 개 · 수업 중 AI 도구는 강의용 계정으로 진행합니다(별도 구독 없이 시작) · 필요한 도구 설치는 수업에서 같이 합니다 · 선택 — 수업 뒤 혼자 이어가려면 본인 AI 구독 하나 · 짧은 영상을 올릴 본인 채널 계정(실제 게시는 직접) · GitHub 계정(없으면 수업에서 같이 만듭니다)</td></tr><tr><th scope="row">예상 비용</th><td>수업 당일 추가 비용 0원(AI 도구는 강의용 계정으로 진행). 수업 뒤 혼자 이어가려면 AI 구독 월 $20 안팎.</td></tr><tr><th scope="row">난이도</th><td>초급 — 파이썬을 조금 읽을 줄 알면 따라올 수 있고, 영상 렌더는 ffmpeg가 대신합니다.</td></tr><tr><th scope="row">3시간 범위</th><td>연습 예제로 흐름을 본 뒤, 구매자가 고른 뉴스 분야의 기사 두세 개로 확인된 숫자만 뽑아 15초 세로 영상 초안 한 편을 끝까지 만듭니다. 완성 기준: 확인된 숫자 목록과 영상 초안 파일이 내 컴퓨터에 남는다. 수업이 끝나기 전에 결과물을 구매자 본인의 git 저장소에 올리고, 강의용 계정은 로그아웃합니다.</td></tr><tr><th scope="row">그다음 단계</th><td>본인 AI 구독을 하나 만들고, 수업에서 올려 둔 git 저장소를 받아 그대로 이어서 만듭니다. 그 뒤 실제 공개 RSS·공식 API를 붙여 매일 자동 실행하고, edge-tts로 내레이션과 발행 달력까지 연결합니다.</td></tr><tr><th scope="row">배우는 개념</th><td>교차검증, 코드 게이트, 안전 영역, RSS 피드, TTS</td></tr><tr><th scope="row">주의할 점</th><td>공개 RSS·공식 API로만 수집하고 금지된 화면 긁기는 하지 않습니다. 남의 영상·기사를 허락 없이 재배포하지 말고 출처를 표기합니다. 최종 게시 전 사람이 한 번 더 확인합니다.</td></tr><tr><th scope="row">구성도·예시</th><td>아래 실제 시스템 구성도 그림, <code>sample/frame.png</code>(카드 한 장면), <code>sample/news-short.mp4</code>(15초 영상 초안)</td></tr></tbody></table></div></section><h2>실제 시스템 구성도</h2><div class="diagram"><pre class="mermaid">flowchart TB
+    trig["매일 새벽 예약 실행"] --&gt;|"공개 피드·검색어"| collect["뉴스 수집&lt;br&gt;(공개 RSS · 공식 API)"]
+    collect --&gt;|"원문 보관"| review["확인 카드&lt;br&gt;(쓸 거리 골라 등록)"]
+    review --&gt;|"거리 목록"| verify["숫자 교차검증&lt;br&gt;(2곳 이상 일치만 통과)"]
+    verify --&gt;|"확인된 사실만"| script["대본 작성&lt;br&gt;(AI 초안 + 사실 검사)"]
+    script --&gt;|"통과 대본"| media["카드 · 음성 · 세로 영상 렌더&lt;br&gt;(안전 영역 검사 포함)"]
+    media --&gt;|"완성 클립 + 출처"| human["사람 확인 (올릴지 판단)"]
+    human --&gt;|"승인"| pub["채널 게시 · 발행 달력 기록"]</pre></div><div class="table-wrap"><table><thead><tr><th>블록</th><th>하는 일</th></tr></thead><tbody><tr><td>뉴스 수집</td><td>새벽에 예약 실행되어 공개 피드·공식 API로 기사 목록을 모읍니다. 화면 긁기(스크래핑)는 쓰지 않습니다.</td></tr><tr><td>원문 보관</td><td>모은 기사를 원본 그대로 파일로 남깁니다. 나중에 "어디서 왔는지" 확인하는 근거가 됩니다.</td></tr><tr><td>확인 카드</td><td>쓸 만한 거리를 골라 작업 목록에 등록합니다. 수집만으로는 바로 발행하지 않습니다.</td></tr><tr><td>숫자 교차검증</td><td>같은 숫자가 서로 다른 출처 2곳 이상에서 나오는지 코드로 비교합니다.</td></tr><tr><td>대본 작성</td><td>확인된 사실 목록만 가지고 대본을 만들고, 완성된 대본의 모든 숫자를 다시 검사합니다.</td></tr><tr><td>카드·음성·렌더</td><td>대본을 세로 자막 카드로 그리고 음성을 붙여 영상으로 엮습니다. 글자는 안전 영역 안에 놓입니다.</td></tr><tr><td>사람 확인 · 게시</td><td>완성 클립을 사람이 확인한 뒤에만 채널에 올리고 발행 달력에 기록합니다.</td></tr></tbody></table></div><h2>만들어진 결과물</h2><p>작은 버전은 가상 기사 3개에서 두 곳 이상 일치한 숫자 3개(9일, 12,000명, 3억)만 뽑아 5줄 대본을 만들고, 1080x1920 카드 5장을 이어 붙인 15초 영상 초안을 만들었습니다. 자막은 상하 285px 안전 영역 안에 놓입니다.</p><p><img src="sample/frame.png" alt="뉴스 쇼츠 카드 한 장면" loading="lazy"></p><ul><li>영상 초안 (15초, 1080x1920): <a href="sample/news-short.mp4">sample/news-short.mp4</a></li><li>확인된 숫자와 출처: <a href="sample/facts.json">sample/facts.json</a></li></ul><h2>코드 (git)</h2><ul><li>실행 코드: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/news-shorts/run.py">run.py</a></li><li>테스트: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/tests/test_topic_news_shorts.py">tests/test_topic_news_shorts.py</a></li><li>실행 명령 (저장소 맨 위에서):</li></ul><pre><code class="language-bash">python3 topics/news-shorts/run.py</code></pre><ul><li>음성을 붙이려면: ① <code>python3 -m pip install edge-tts</code> ② <code>edge-tts --list-voices</code>에서 한국어 음성 이름 확인 ③ <code>NEWSHORTS_TTS=edge NEWSHORTS_TTS_VOICE="음성이름" python3 topics/news-shorts/run.py</code>. 미설치·실패 시 음성 없이 진행합니다(이 음성 단계는 이 저장소 검증에서 미확인).</li></ul><h2>홈페이지</h2><p>공개 홈페이지 없음</p><h2>꼭 알아야 할 개념</h2><ol><li><strong>RSS 피드</strong> — 뉴스 사이트가 새 글 목록을 표준 형식으로 내보내는 주소. 로그인이나 화면 긁기 없이 기사 제목·링크를 안정적으로 모을 때 씁니다.</li><li><strong>교차검증 (Cross-check)</strong> — 같은 숫자가 서로 다른 출처 2곳 이상에 나오는지 비교하는 일. AI가 숫자를 지어내는(환각) 문제를 코드로 막습니다.</li><li><strong>코드 게이트 (Deterministic Gate)</strong> — AI 결과를 "주의해 줘"가 아니라 프로그램이 검사하는 관문. 이 예제는 대본 속 모든 숫자를 확인된 사실과 대조합니다.</li><li><strong>안전 영역 (Safe Zone)</strong> — 쇼츠 화면에서 피드 미리보기(4:5)나 하단 버튼에 가려지지 않는 안쪽 영역. 1080x1920 기준으로 위아래 285px씩 계산으로 확보합니다.</li><li><strong>TTS (Text-to-Speech)</strong> — 대본을 음성 파일로 바꾸는 기술. 매번 녹음하지 않고 일정한 내레이션을 만듭니다.</li></ol><h2>주의할 점</h2><ul><li>기사를 모을 때는 <strong>공개 RSS 피드·공식 API</strong>로만 모으고, 사이트가 금지한 자동 긁기(스크래핑)는 하지 않습니다. 남의 영상·기사를 허락 없이 재배포하지 않고 출처를 반드시 표기합니다.</li><li>자동 교차검증을 통과해도 <strong>최종 게시 전 사람이</strong> 제목·숫자·출처를 한 번 더 확인합니다. "확인됐다"는 뜻은 "기사 2곳이 같은 말을 한다"까지입니다.</li><li>무료 TTS·API는 하루 쓰는 양의 제한(할당량)이 금방 찹니다. 하루 만들 개수에 상한을 정해 두세요.</li></ul><section class="artifacts"><h2>샘플 파일 (sample/)</h2><p class="muted">작은 버전을 돌려 나온 결과물 사본입니다. 그림은 바로, 영상은 플레이어로, 문서·데이터는 링크와 짧은 미리보기로 봅니다.</p><div class="artifact-grid"><div class="artifact"><div class="body"><a href="sample/facts.json">facts.json</a> <span class="muted">204 B</span><pre class="snippet">{
+  "9일": [
+    "festival-a.txt",
+    "festival-b.txt",
+    "town-c.txt"
+  ],
+  "12000명": [
+    "festival-a.txt",
+    "festival-b.txt"
+  ],
+  "3억": [
+    "festival-a.txt",
+…</pre></div></div><div class="artifact"><img src="sample/frame.png" alt="frame.png" loading="lazy"><div class="body"><a href="sample/frame.png">frame.png</a> <span class="muted">31233 B</span></div></div><div class="artifact"><video controls preload="metadata" src="sample/news-short.mp4"></video><div class="body"><a href="sample/news-short.mp4">news-short.mp4</a> <span class="muted">90991 B</span></div></div></div></section><nav class="pager"><a href="../job-hunt/">← AI 취업 준비 시스템</a><a href="../multi-image-judge/">여러 AI 이미지 + 비전 심판 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

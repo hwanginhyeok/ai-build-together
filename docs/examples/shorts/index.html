@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세로 쇼츠 영상 — AI로 같이 만들기</title>
+<meta name="description" content="대본 → 1080x1920 mp4">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../../topics/">주제</a><a href="../" class="current">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>예제 4. 대본을 세로 쇼츠 영상으로 (shorts)</h1><h2>무엇을 만드나</h2><p>대본 파일(<code>script/script.txt</code>)의 문장 한 줄이 화면 한 장이 되고, ffmpeg가 그 장면들을 이어 붙여 세로 1080x1920 mp4 영상 하나를 만듭니다. 무료 도구만 쓰고, 인터넷 없이도 돌아갑니다. 음성은 선택입니다 — 환경변수 <code>SHORTS_TTS=edge</code>를 주면 무료 TTS(edge-tts)로 음성을 붙입니다.</p><h2>구조도</h2><div class="diagram"><pre class="mermaid">flowchart TB
+    script["script/script.txt&lt;br&gt;(대본, 한 줄 = 한 장면)"] --&gt;|"문장들"| render["make_video.py: build_images&lt;br&gt;(Pillow로 자막 이미지)"]
+    render --&gt;|"build/line-NN.png"| ffmpeg["ffmpeg&lt;br&gt;(이어 붙이기)"]
+    ffmpeg --&gt;|"mp4"| output["output/shorts.mp4&lt;br&gt;1080x1920"]
+    tts["SHORTS_TTS=edge 일 때&lt;br&gt;edge-tts 음성(선택)"] -.-&gt;|"mp3와 길이"| ffmpeg</pre></div><p>상자 이름은 실제 파일·함수 이름과 같습니다. <code>build_images</code>가 문장마다 자막 이미지를 만들고, ffmpeg가 그 이미지들을 이어 붙입니다. 점선(음성)은 선택 사항입니다.</p><h2>알아야 할 개념</h2><ol><li>장면(scene)<ul><li>무엇인가: 대본 한 줄이 화면 하나가 되는 단위.</li><li>왜 필요한가: 대본만 바꾸면 영상 내용이 바뀝니다. 구조가 단순해집니다.</li></ul></li><li>Pillow<ul><li>무엇인가: 파이썬에서 그림을 그리는 대표 패키지.</li><li>왜 필요한가: 자막을 이미지로 그릴 때 씁니다.</li></ul></li><li>글꼴(폰트) 파일<ul><li>무엇인가: 글자 모양이 담긴 파일.</li><li>왜 필요한가: 한글은 한글이 들어 있는 글꼴이 필요합니다. macOS·Windows 기본 글꼴을 자동으로 찾습니다.</li></ul></li><li>ffmpeg<ul><li>무엇인가: 영상·소리를 자르고 붙이는 무료 명령 도구.</li><li>왜 필요한가: 이미지들을 이어 붙여 mp4 하나로 만듭니다.</li></ul></li><li>mp4와 h264<ul><li>무엇인가: 영상 파일 그릇(컨테이너)과 그 안의 압축 방식(코덱).</li><li>왜 필요한가: 유튜브·인스타가 기본으로 받는 조합입니다.</li></ul></li><li>해상도 1080x1920 (9:16)<ul><li>무엇인가: 세로형 짧은 영상의 표준 크기.</li><li>왜 필요한가: 쇼츠·릴스 화면에 꽉 차게 보입니다.</li></ul></li><li>fps (초당 프레임 수)<ul><li>무엇인가: 1초에 몇 장의 그림을 보여줄지 정하는 수.</li><li>왜 필요한가: 30fps로 맞춰야 대부분의 플레이어에서 부드럽게 재생됩니다.</li></ul></li></ol><h2>AI에게 이렇게 시키면 됩니다</h2><ol><li>뼈대 만들기:<blockquote><p>script/script.txt의 각 줄을 한 장면으로 하는 세로 쇼츠 영상 만들기를 만들어줘. Pillow로 각 줄을 1080x1920 자막 이미지(어두운 배경, 흰 글씨, 가운데 정렬, 폭이 넘으면 줄바꿈)로 build/ 폴더에 그리고, ffmpeg로 장면마다 3초씩 이어 붙여 output/shorts.mp4 하나로 만들어줘.</p></blockquote></li><li>글꼴과 안내:<blockquote><p>한글 글꼴을 macOS(AppleSDGothicNeo)와 Windows(맑은 고딕)에서 자동으로 찾고, 못 찾으면 SHORTS_FONT 환경변수의 경로를 쓰게 해줘. ffmpeg가 없으면 설치 방법을 한국어로 안내하고 멈춰줘.</p></blockquote></li><li>음성(선택):<blockquote><p>음성은 선택으로 해줘. SHORTS_TTS=edge 환경변수를 주면 무료 TTS(edge-tts)로 줄마다 mp3를 만들고 그 길이만큼 장면을 늘려. 음성이 실패하거나 환경변수가 없으면 음성 없이 자막만으로 진행해줘.</p></blockquote></li><li>테스트 만들기:<blockquote><p>tests/test_shorts.py로 대본 읽기, 장면 길이 계산, 자막 이미지 크기를 검사해줘.</p></blockquote></li></ol><h2>실행 방법</h2><p>macOS (터미널):</p><pre><code class="language-bash">cd examples/shorts
+python3 -m pip install -r requirements.txt
+python3 make_video.py</code></pre><p>ffmpeg가 없다면 먼저: <code>brew install ffmpeg</code></p><p>Windows (PowerShell):</p><pre><code>cd examples\shorts
+python -m pip install -r requirements.txt
+python make_video.py</code></pre><p>ffmpeg가 없다면 먼저: <code>winget install ffmpeg</code> (설치 뒤 새 터미널을 여세요)</p><ul><li>결과: <code>output/shorts.mp4</code> (세로 1080x1920).</li><li>대본 바꾸기: <code>script/script.txt</code>의 문장을 고치고 다시 실행. 빈 줄은 무시됩니다.</li><li>음성 붙이기(선택 — 인터넷 필요):<ol><li><code>python3 -m pip install edge-tts</code></li><li><code>edge-tts --list-voices</code> 로 음성 이름 목록을 확인</li><li>macOS: <code>SHORTS_TTS=edge SHORTS_TTS_VOICE="음성이름" python3 make_video.py</code></li><li>Windows PowerShell: <code>$env:SHORTS_TTS="edge"; $env:SHORTS_TTS_VOICE="음성이름"; python make_video.py</code></li></ol><ul><li>이 음성 단계는 이 저장소 검증에서 미확인입니다(음성 서비스 상태에 따라 안내 메시지가 뜹니다).</li></ul></li><li>테스트(저장소 맨 위에서): <code>python3 -m unittest tests.test_shorts -v</code></li></ul><h2>다음에 붙일 수 있는 것</h2><ol><li>배경에 그라데이션·이미지 넣기 — 자막 이미지를 그릴 때 배경만 바꾸면 됩니다.</li><li>BGM 한 트랙 깔기 — ffmpeg 명령에 오디오 입력 하나를 추가합니다.</li><li>장면 전환 페이드 — ffmpeg의 xfade 기능으로 장면이 부드럽게 겹치게 합니다.</li></ol><nav class="pager"><a href="../">← 예제 목록</a><a href="../../topics/">주제 12선 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

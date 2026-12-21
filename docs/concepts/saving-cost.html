@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>싸게 쓰는 법 — AI로 같이 만들기</title>
+<meta name="description" content="구독 vs API · 강+싼 조합 · 무료 티어 · 네오클라우드.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../">AI로 같이 만들기</a><nav><a href="../">홈</a><a href="./" class="current">개념</a><a href="../build-types.html">무엇을 만들고 싶은가</a><a href="../topics/">주제</a><a href="../examples/">예제</a><a href="../slides/">슬라이드</a><a href="../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>싸게 쓰는 법 — 강한 모델은 '생각'에만</h1><div class="diagram"><pre class="mermaid">flowchart TB
+    design["설계·검토&lt;br&gt;최강 모델, 딱 1~2회"] --&gt; run["반복 실행&lt;br&gt;중간 모델"]
+    run --&gt; bulk["대량·분류·정리&lt;br&gt;최저가 모델"]
+    bulk --&gt; review["최종 검토&lt;br&gt;강모델 1회 + 사람 확인"]</pre></div><p>정답은 "한 회사 한 플랜"이 아니라 <strong>조합</strong>입니다. 일의 단계마다 알맞은 모델을 붙입니다. 설계와 검토는 강한 모델에, 반복과 대량 작업은 싼 모델에 맡깁니다.</p><h2>두 길 — 구독 vs API</h2><p><strong>구독(월 고정금)</strong> 은 사람이 매일 대화·코딩에 쓸 때 유리합니다. 몇 번을 써도 월정액입니다.</p><ul><li>Claude Pro <strong>$17/월~</strong>(연 결제) · ChatGPT Plus <strong>$20/월</strong> · Grok Plus <strong>$8/월</strong> · Claude Max $100 · Ultra $200.</li></ul><p><strong>API(쓴 만큼)</strong> 는 프로그램이 호출할 때 씁니다. 24시간 무인 자동화는 이 길뿐입니다.</p><ul><li>예 B — 분류 1,000건/일 자동화: Gemini 3.5 Flash-Lite($0.30/$2.50)에 건당 입력 500·출력 100토큰을 가정하면 <strong>하루 ≈ $0.40, 월 ≈ $12</strong>입니다. (건수·토큰 수는 내 가정)</li><li>절약 스위치: 배치 API <strong>-50%</strong>(OpenAI·Anthropic), 프롬프트 캐시 읽기 <strong>입력가의 5~10%</strong>.</li></ul><h2>무료 티어</h2><ul><li><strong>Gemini API 무료</strong> — 단, 무료 등급으로 보낸 데이터는 제품 개선에 사용됩니다.</li><li><strong>GLM-4.7-Flash 무료</strong> — Z.ai의 무료 등급.</li><li><strong>Claude API는 무료가 없습니다</strong> — 최소 $5 크레딧부터.</li></ul><h2>코딩 에이전트 절약</h2><ul><li>Claude Pro/Max에 코딩 에이전트 사용이 포함됩니다.</li><li>OpenCode에 기존 구독(ChatGPT Plus/Pro, GitHub Copilot)을 연결할 수 있습니다.</li><li>OpenCode Go <strong>$10/월~</strong>, GLM 코딩 플랜 같은 저가 플랜도 있습니다(정확한 금액은 미확인).</li></ul><h2>왜 가격이 다른가 — 빅테크 vs 네오클라우드</h2><p><strong>네오클라우드(neocloud)</strong> 는 "AI용 GPU 임대 전문 클라우드"입니다. 하이퍼스케일러(빅테크 클라우드)와 달리 GPU에만 특화돼 있습니다.</p><ul><li>DGX H100 서버(인스턴스) 시간당: 빅테크 평균 약 <strong>$98</strong> vs 네오클라우드 약 <strong>$34</strong> (Uptime Institute 2025-02 분석, 66% 저렴).</li><li>CoreWeave·Lambda·Nebius·Crusoe 같은 회사가 여기서 GPU를 임대합니다. CoreWeave는 2025-03 나스닥에 상장했습니다.</li><li>Microsoft가 CoreWeave 2024년 매출의 62%를 차지합니다.</li></ul><p>임대료 차이가 학습·서빙 비용 차이를 만들고, 그것이 모델 가격 차이의 한 원인이 됩니다.</p><p>출처: sources #15, 19–20, 30–36 · 2026-12-08~10 열람. 예 B의 건수·토큰 수는 내 가정이고, 가격은 공식 페이지 값입니다. <a href="../sources/">전체 출처 목록</a></p><nav class="pager"><a href="companies-and-models.html">← 회사와 모델 한눈에</a><a href="../build-types.html">무엇을 만들고 싶은가 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

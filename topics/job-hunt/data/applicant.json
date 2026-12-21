@@ -1,0 +1,96 @@
+{
+  "name": "강도윤",
+  "contact": {
+    "email": "doyun.kang.example@example.com",
+    "phone": "010-0000-1234",
+    "location": "서울"
+  },
+  "education": "서울산업과학대학교 전자제어공학과 학사 졸업 (2021.02)",
+  "certifications": "정보처리기사, TOEIC 845 (2025.08 취득)",
+  "experience_total": "4년 11개월 (2021.12~2026.11)",
+  "notice": "All names, companies, schools and numbers are a fictional test persona for this lesson.",
+  "metrics": {
+    "porting_from": "6주",
+    "porting_to": "1.5주",
+    "porting_pct": "75%",
+    "dup_from": "42%",
+    "dup_to": "11%",
+    "busoff_from": "180ms",
+    "busoff_to": "22ms",
+    "ota_fail_from": "3.2%",
+    "ota_fail_to": "0.2%",
+    "dispatch_from": "14건",
+    "dispatch_to": "3건",
+    "inspect_from": "12분",
+    "inspect_to": "2분 30초",
+    "inspect_pct": "79.2%",
+    "throughput_from": "35대",
+    "throughput_to": "140대",
+    "unit_tests": "68건",
+    "defect_from": "60%",
+    "defect_to": "92%",
+    "log_from": "45분",
+    "log_to": "6분",
+    "log_pct": "86.7%",
+    "loop_hz": "20 kHz",
+    "loop_period": "50 us"
+  },
+  "facts": [
+    {
+      "id": "F-01",
+      "title": "EV 인버터 펌웨어 공통 플랫폼화",
+      "text": "4개 차종별로 복제·분기 관리하던 STM32G474 펌웨어를 공통 HAL·드라이버 추상화와 Config 기반 구조로 통합. 포팅 기간 6주 -> 1.5주(75% 단축), 코드 중복률 42% -> 11%.",
+      "keywords": ["플랫폼", "공통", "hal", "config", "추상화", "통합", "중복", "포팅", "차종", "구조", "개선", "아키텍처"]
+    },
+    {
+      "id": "F-02",
+      "title": "모터 제어와 CANopen Bus-off 복구",
+      "text": "STM32G474 20 kHz(50 us) PWM/전류 제어 루프, CANopen(CiA 402) 모터 드라이버 인터페이스 추상화, Bus-off 자동 복구(180ms -> 22ms), 오실로스코프·로직 분석기로 버스 오류 재현.",
+      "keywords": ["canopen", "cia 402", "모터", "모션", "pwm", "bus-off", "복구", "오실로스코프", "로직 분석기", "주변장치", "통신", "can", "펌웨어", "보드", "디버깅", "문제"]
+    },
+    {
+      "id": "F-03",
+      "title": "CAN/UDS 부트로더와 이중 뱅크 OTA",
+      "text": "CAN/UDS 부트로더와 이중 뱅크 OTA 롤백 구축. 현장 업데이트 실패율 3.2% -> 0.2%, 현장 출동 진단 월 14건 -> 3건.",
+      "keywords": ["부트로더", "ota", "롤백", "양산", "현장", "고장", "복구", "출동"]
+    },
+    {
+      "id": "F-04",
+      "title": "EOL 자동 검사 지그와 PC 검사 프로그램",
+      "text": "STM32F407·ESP32-S3 검사 지그 펌웨어(UART/SPI/I2C/CAN)와 Python/PyQt 입고검사 프로그램. 검사 시간 12분 -> 2분 30초(79.2% 단축), 일일 처리량 35대 -> 140대.",
+      "keywords": ["검사", "지그", "입고검사", "생산", "uart", "spi", "i2c", "can", "esp32", "pc 프로그램", "python", "pyqt", "통신", "주변장치"]
+    },
+    {
+      "id": "F-05",
+      "title": "CppUTest 단위 테스트와 GitLab CI",
+      "text": "CppUTest 기반 Host 단위 테스트 68건과 GitLab CI 회귀 테스트 자동화. 릴리스 전 치명 결함 사전 검출률 60% -> 92%.",
+      "keywords": ["cpputest", "단위 테스트", "회귀 테스트", "ci", "gitlab", "git", "브랜치", "코드 리뷰", "협업"]
+    },
+    {
+      "id": "F-06",
+      "title": "AI 로그 분류와 리뷰 활용",
+      "text": "Python과 AI 코딩/로컬 LLM API로 CAN/UART 현장 장애 로그 자동 태깅(45분 -> 6분, 86.7% 감소). 최종 판정은 엔지니어가 검토.",
+      "keywords": ["ai", "ai 코딩", "장애 로그", "자동 태깅", "분류", "리팩토링"]
+    },
+    {
+      "id": "F-07",
+      "title": "임베디드 경력과 핵심 스택",
+      "text": "임베디드 펌웨어 경력 4년 11개월(2021.12~2026.11). C, C++, Python, STM32, ESP32(ESP-IDF), FreeRTOS, CAN/CANopen/UDS, UART/SPI/I2C, CppUTest, Git/GitLab CI, AI 코딩 도구.",
+      "keywords": ["임베디드", "펌웨어", "경력", "2년", "c 언어", "mcu", "디버깅", "보드", "esp32", "esp-idf", "rtos", "freertos", "git", "gitlab", "cpputest", "ai 코딩"]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G-01",
+      "title": "기능안전 실무 경험 없음",
+      "text": "ISO 13849 / IEC 61508 인증 심사 실무 경험이 없습니다.",
+      "keywords": ["기능안전", "iso 13849", "iec 61508"]
+    },
+    {
+      "id": "G-02",
+      "title": "로봇·엘리베이터·PIO 현장 연동 경험 없음",
+      "text": "AMR/AGV, 엘리베이터 연동, 컨베이어·설비 PIO 현장 연동 경험이 없습니다.",
+      "keywords": ["amr", "agv", "로봇", "물류", "엘리베이터", "pio", "컨베이어"]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "prompt": "『한강 야경 사진전』 포스터 이미지, 흰 배경에 짙은 잉크 제목",
+  "judge": "rule",
+  "candidates": [
+    {
+      "file": "candidate-1.png",
+      "scores": {
+        "resolution": 10.0,
+        "contrast": 10.0,
+        "text_safety": 10.0
+      },
+      "total": 10.0
+    },
+    {
+      "file": "candidate-4.png",
+      "scores": {
+        "resolution": 5.0,
+        "contrast": 10.0,
+        "text_safety": 10.0
+      },
+      "total": 8.5
+    },
+    {
+      "file": "candidate-3.png",
+      "scores": {
+        "resolution": 10.0,
+        "contrast": 10.0,
+        "text_safety": 5.3
+      },
+      "total": 8.1
+    },
+    {
+      "file": "candidate-2.png",
+      "scores": {
+        "resolution": 10.0,
+        "contrast": 0.0,
+        "text_safety": 10.0
+      },
+      "total": 7.0
+    }
+  ],
+  "winner": "candidate-1.png"
+}

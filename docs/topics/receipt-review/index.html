@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영수증 리뷰 초안 — AI로 같이 만들기</title>
+<meta name="description" content="메뉴-사진 1:1 매칭 + 저장 전 검사">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../" class="current">주제</a><a href="../../examples/">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>영수증 리뷰 초안 서비스 (receipt-review)</h1><p>영수증 텍스트와 음식 사진을 올리면, 프로그램이 영수증의 메뉴 줄을 읽어 사진 번호와 1:1로 짝지어 주고, 블로그 후기 초안의 뼈대를 만들어 줍니다. 저장 전에 "메뉴-사진 1:1 연결, 합계 일치" 같은 검사를 통과해야 초안이 저장됩니다 — 사진과 메뉴가 어긋난 후기를 미리 걸러내는 서비스 구조입니다.</p><section class="summary-sheet"><h2>프로젝트 요약표</h2><div class="table-wrap"><table class="summary-table"><tbody><tr><th scope="row">제목</th><td>영수증 리뷰 초안 서비스</td></tr><tr><th scope="row">한 줄 개요</th><td>영수증과 음식 사진을 넣으면 메뉴–사진을 1:1로 짝지어 저장 전 검사를 통과한 후기 초안을 만듭니다.</td></tr><tr><th scope="row">설명</th><td>영수증 텍스트에서 메뉴 이름·가격 줄만 골라 내고 날짜·테이블 번호는 제외합니다. 메뉴 하나에 메뉴 사진 하나를 짝지어 한 사진이 두 메뉴에 쓰이지 않게 하고, 1:1 완결·남는 사진 없음·합계 일치·사진 번호 유효를 저장 전에 검사합니다. 검사를 통과한 초안만 저장하고 문장은 사람이 다듬어 직접 발행합니다.</td></tr><tr><th scope="row">이런 분께</th><td>① 맛집 후기를 사진과 함께 자주 쓰는 블로거 ② 사진과 메뉴가 어긋난 후기를 미리 걸러 내고 싶은 분 ③ 저장 전 검사(fail-closed) 구조를 배우고 싶은 분</td></tr><tr><th scope="row">결과물</th><td>후기 초안 뼈대(review_draft.md), 4항목을 통과한 검사 목록(checklist.md), 검사 결과 화면(result.png)</td></tr><tr><th scope="row">필요한 것</th><td>필수 — 노트북(Windows 또는 macOS)과 충전기 · 본인이 쓴 영수증 텍스트와 음식 사진(개인 정보를 지운 사본) · 수업 중 AI 도구는 강의용 계정으로 진행합니다(별도 구독 없이 시작) · 필요한 도구 설치는 수업에서 같이 합니다 · 선택 — 수업 뒤 혼자 이어가려면 본인 AI 구독 하나 · 실제 블로그 발행 API·웹 입력 화면을 붙일 때 쓰는 블로그 계정 · GitHub 계정(없으면 수업에서 같이 만듭니다)</td></tr><tr><th scope="row">예상 비용</th><td>수업 당일 추가 비용 0원(AI 도구는 강의용 계정으로 진행). 수업 뒤 혼자 이어가려면 AI 구독 월 $20 안팎.</td></tr><tr><th scope="row">난이도</th><td>초급 — 정규식과 1:1 매칭 개념을 이해하면 됩니다.</td></tr><tr><th scope="row">3시간 범위</th><td>연습 예제로 흐름을 본 뒤, 구매자의 영수증과 사진으로 메뉴–사진 1:1 검사를 통과한 후기 초안 한 장과 검사 목록을 완성합니다. 완성 기준: 1:1 짝짓기·합계 검사를 통과한 초안과 검사 목록 파일이 내 컴퓨터에 남는다. 수업이 끝나기 전에 결과물을 구매자 본인의 git 저장소에 올리고, 강의용 계정은 로그아웃합니다.</td></tr><tr><th scope="row">그다음 단계</th><td>본인 AI 구독을 하나 만들고, 수업에서 올려 둔 git 저장소를 받아 그대로 이어서 만듭니다. 그 뒤 웹 화면으로 사진 업로드·번호 입력을 받고, 실제 블로그 발행 API와 사람 검수 단계를 연결합니다.</td></tr><tr><th scope="row">배우는 개념</th><td>1:1 매칭, 저장 전 검사(fail-closed), 역할 태그, 합계 검증, 사람 최종 검수</td></tr><tr><th scope="row">주의할 점</th><td>실제 후기를 쓸 때는 영수증 금액·상호 등 개인 정보를 지우고 올립니다. 초안은 프로그램이 만든 뼈대이므로 내용은 사람이 확인해 발행합니다. 댓글·이웃 자동화 같은 기능은 다루지 않습니다.</td></tr><tr><th scope="row">구성도·예시</th><td>아래 구성도, <code>sample/review_draft.md</code>(초안), <code>sample/checklist.md</code>(검사 목록), <code>sample/result.png</code></td></tr></tbody></table></div></section><h2>실제 시스템 구성도</h2><p>실제 운영 중인 블로그 운영 플랫폼의 "글쓰기 화면" 구조를 일반화한 것입니다. 작은 버전은 가운데 "메뉴 추출 → 1:1 매칭 → 저장 전 검사"만 떼어내 흉내 봅니다.</p><div class="diagram"><pre class="mermaid">flowchart TB
+    input["사진 + 영수증 입력&lt;br&gt;(웹 화면: 사진 번호·역할)"] --&gt;|"영수증 텍스트"| extract["메뉴 줄 추출&lt;br&gt;이름·가격 읽기"]
+    extract --&gt;|"메뉴 목록"| match["사진 1:1 매칭&lt;br&gt;메뉴 하나에 사진 하나"]
+    match --&gt;|"짝지은 결과"| check["저장 전 검사&lt;br&gt;1:1 완결·합계 일치·사진 번호"]
+    check --&gt;|"통과"| draft["리뷰 초안 저장&lt;br&gt;사람이 문장을 다듬음"]
+    check --&gt;|"실패"| input
+    draft --&gt;|"사람 검수 뒤"| publish["블로그에 올리기&lt;br&gt;(사람이 직접)"]</pre></div><div class="table-wrap"><table><thead><tr><th>블록</th><th>하는 일</th></tr></thead><tbody><tr><td>사진 + 영수증 입력</td><td>사진마다 번호와 역할(대표·메뉴·영수증)을 붙여 올린다</td></tr><tr><td>메뉴 줄 추출</td><td>영수증 텍스트에서 메뉴 이름·가격 줄만 골라 낸다(날짜·테이블 번호는 제외)</td></tr><tr><td>사진 1:1 매칭</td><td>메뉴 하나에 메뉴 사진 하나를 짝짓는다 — 한 사진이 두 메뉴에 쓰이지 않는다</td></tr><tr><td>저장 전 검사</td><td>메뉴-사진 1:1 완결, 남는 메뉴 사진 없음, 영수증 합계 = 메뉴 합, 사진 번호 유효를 확인한다</td></tr><tr><td>리뷰 초안 저장</td><td>검사를 통과한 초안(뼈대)을 저장한다. 문장은 사람이 다듬는다</td></tr><tr><td>블로그에 올리기</td><td>다듬은 글을 사람이 직접 발행한다</td></tr></tbody></table></div><h2>만들어진 결과물</h2><p>지어낸 영수증 1장(메뉴 4건, 합계 52,000원)과 사진 6장으로 초안 1장과 검사 목록 1장을 만든 결과입니다. 메뉴 4건 모두 사진과 1:1로 연결됐고, 합계 검사를 통과했습니다.</p><p><img src="sample/result.png" alt="저장 전 검사 목록 결과" loading="lazy"></p><ul><li><a href="sample/review_draft.md">sample/review_draft.md</a> — 프로그램이 만든 후기 초안 뼈대</li><li><a href="sample/checklist.md">sample/checklist.md</a> — 저장 전 검사 목록 (4항목 통과)</li></ul><h2>코드 (git)</h2><ul><li>작은 버전: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/receipt-review/run.py">run.py</a> — 영수증 읽기 → 매칭 → 초안 → 검사. 검사가 하나라도 실패하면 종료 코드 1</li><li>테스트: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/tests/test_topic_receipt_review.py">../../tests/test_topic_receipt_review.py</a></li><li>실행(저장소 맨 위에서): <code>python3 topics/receipt-review/run.py</code></li><li>입력 데이터: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/receipt-review/data/receipt.txt">data/receipt.txt</a> · <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/receipt-review/data/photos.csv">data/photos.csv</a> — 전부 지어낸 값</li></ul><h2>홈페이지</h2><p>실제 서비스: <a href="https://insungblog.vercel.app">https://insungblog.vercel.app</a></p><h2>꼭 알아야 할 개념</h2><ol><li><strong>1:1 매칭</strong> — 메뉴와 사진을 하나씩 짝짓는 규칙. "이 사진이 무엇인지"가 글 전체의 신뢰가 됩니다.</li><li><strong>저장 전 검사(fail-closed)</strong> — 검사를 통과하지 못하면 저장하지 않는다. 어긋난 데이터가 밖으로 나가는 것을 막습니다.</li><li><strong>역할 태그</strong> — 사진에 대표·메뉴·영수증 같은 역할을 미리 붙여, 프로그램이 무엇을 볼지 알게 한다.</li><li><strong>합계 검증</strong> — 영수증 합계와 메뉴 가격 합을 대조하는, 숫자로 하는 기초 사실 검사.</li><li><strong>사람 최종 검수</strong> — 초안 문장은 프로그램이 만들지 않는다. 사람이 다듬고 발행한다.</li></ol><h2>주의할 점</h2><ul><li>실제 후기를 쓸 때는 영수증의 금액·상호 등 개인 정보가 글에 남지 않게 지우고 올립니다.</li><li>초안 문장은 프로그램이 만든 뼈대일 뿐입니다 — 내용은 사람이 확인해 발행합니다.</li><li>이 주제는 글쓰기 도구 구조에 대한 것이며, 댓글·이웃 자동화 같은 기능은 다루지 않습니다.</li></ul><section class="artifacts"><h2>샘플 파일 (sample/)</h2><p class="muted">작은 버전을 돌려 나온 결과물 사본입니다. 그림은 바로, 영상은 플레이어로, 문서·데이터는 링크와 짧은 미리보기로 봅니다.</p><div class="artifact-grid"><div class="artifact"><div class="body"><a href="sample/checklist.md">checklist.md</a> <span class="muted">363 B</span><pre class="snippet"># 저장 전 검사 목록 — 연습용 식당 (가상 영수증)
+
+- [x] 메뉴-사진 1:1 연결 — 메뉴 4건 모두 연결
+- [x] 메뉴 역할 사진 남는 것 없음 — 모두 연결됨
+- [x] 영수증 합계 = 메뉴 합 — 52,000원 = 52,000원
+- [x] 초안의 사진 번호가 목록에 있음 — 모두 유효
+
+**결과: 통과 — 저장 가능**</pre></div></div><div class="artifact"><img src="sample/result.png" alt="result.png" loading="lazy"><div class="body"><a href="sample/result.png">result.png</a> <span class="muted">50999 B</span></div></div><div class="artifact"><div class="body"><a href="sample/review_draft.md">review_draft.md</a> <span class="muted">806 B</span><pre class="snippet"># 연습용 식당 (가상 영수증) 방문 후기 초안 (프로그램이 만든 뼈대)
+
+&gt; 아래 문장은 저장 전에 사람이 다듬습니다. 사진 번호는 실제 사진 목록과 1:1로 연결됩니다.
+
+| 사진 | 메뉴 | 가격 | 초안 한 줄평(사람이 다듬을 것) |
+| --- | --- | --- | --- |
+| 사진 2번 | 트러플 크림 파스타 | 22,000원 | (여기에 먹은 느낌 한 줄) |
+| 사진 3번 | 고르곤졸라 피자 | 19,500원 | (여기에 먹은 느낌 한 줄) |
+| 사진 4번 | 양송이 스프 | 6,500원 | (여기에 먹은 느낌 한 줄) |
+| 사진 5번 | 아이스 아메리카노 | 4,000원 | (여기에 먹은 느낌 한 줄) |
+
+합계: 52,000원
+…</pre></div></div></div></section><nav class="pager"><a href="../craft-stall-queue/">← 좌판 사이트 — 좌석 5석과 대기열</a><a href="../my-ai-workboard/">나만의 AI 업무판 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

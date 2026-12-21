@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예제 — AI로 같이 만들기</title>
+<meta name="description" content="서비스·나만의 앱·자동화·쇼츠 네 가지 기본 예제.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../">AI로 같이 만들기</a><nav><a href="../">홈</a><a href="../concepts/">개념</a><a href="../build-types.html">무엇을 만들고 싶은가</a><a href="../topics/">주제</a><a href="./" class="current">예제</a><a href="../slides/">슬라이드</a><a href="../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>유형별 기본 예제 — 구조도 → 개념 → 실행</h1><p>수업은 이렇게 진행됩니다.</p><ol><li>수업 전에 강사가 <code>_template/</code>의 구조도·개념 템플릿을 오늘 주제에 맞게 채웁니다.</li><li>수업에서 예제 하나를 골라, README의 "AI에게 이렇게 시키면 됩니다"대로 코딩 에이전트에 한 단계씩 시킵니다.</li><li>"실행 방법"의 명령을 그대로 따라 결과를 확인합니다.</li></ol><p>각 예제 폴더의 README가 그날의 수업 대본입니다. 상자(부품) 이름이 실제 파일 이름과 같으니, 구조도를 읽는 것만으로 코드 전체가 어떻게 생겼는지 알 수 있습니다.</p><p>실제로 운영하는 시스템을 주제별로 정리한 열 가지는 <a href="../topics/">topics/README.md</a>에 있습니다.</p><h2>기본 4가지 유형</h2><div class="diagram"><pre class="mermaid">flowchart TB
+    me["내가 만들고 싶은 것은?"] --&gt; svc["service&lt;br&gt;남들도 쓰는 웹서비스"]
+    me --&gt; myapp["personal-app&lt;br&gt;나만 쓰는 앱"]
+    me --&gt; auto["automation&lt;br&gt;반복 업무 자동화"]
+    me --&gt; shorts["shorts&lt;br&gt;짧은 영상 만들기"]</pre></div><div class="table-wrap"><table><thead><tr><th>폴더</th><th>만드는 것</th><th>딱 한 줄 실행</th></tr></thead><tbody><tr><td><code>service/</code></td><td>예약 신청 웹서비스 (폼 + 목록 한 장)</td><td><code>python3 app.py</code></td></tr><tr><td><code>personal-app/</code></td><td>나만의 지출 기록 앱 (터미널)</td><td><code>python3 app.py list</code></td></tr><tr><td><code>automation/</code></td><td>CSV 여러 장 → 보고서 한 장</td><td><code>python3 run.py</code></td></tr><tr><td><code>shorts/</code></td><td>대본 → 세로 쇼츠 영상 한 개</td><td><code>python3 make_video.py</code></td></tr></tbody></table></div><p>(Windows에서는 <code>python3</code> 대신 <code>python</code>으로 씁니다. 정확한 명령은 각 예제 README의 "실행 방법"에 있습니다.)</p><h2>수업 전 준비 (강사용)</h2><ul><li><code>_template/structure-diagram-template.md</code> — 구조도 틀. 상자와 화살표를 오늘 주제로 바꿔 채웁니다.</li><li><code>_template/concept-list-template.md</code> — 개념 목록 틀. 오늘 다룰 개념 5~8개를 미리 적어둡니다.</li></ul><h2>테스트와 검증 기록</h2><ul><li>예제·주제마다 작은 자동 테스트가 있습니다. 저장소 맨 위 폴더에서:<p><code>python3 -m unittest discover -s tests -t . -v</code></p></li><li>예제 하나만: <code>python3 -m unittest tests.test_service -v</code> 처럼 파일 이름을 바꿔 실행합니다.</li><li>각 예제를 실제로 돌려 본 기록은 <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/examples/VERIFY.md">VERIFY.md</a>에 있습니다.</li></ul><h2>예제 하나씩 열기</h2><div class="grid"><a class="card" href="service/"><h3>예약 웹서비스</h3><p>남들도 쓰는 사이트 — 폼 + 목록 한 장</p></a><a class="card" href="personal-app/"><h3>지출 기록 앱</h3><p>나만 쓰는 도구 — 터미널 명령</p></a><a class="card" href="automation/"><h3>반복 업무 자동화</h3><p>CSV 여러 장 → 보고서 한 장</p></a><a class="card" href="shorts/"><h3>세로 쇼츠 영상</h3><p>대본 → 1080x1920 mp4</p></a></div><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

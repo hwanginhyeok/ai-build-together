@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매니저 AI + 워커 AI 팀 — AI로 같이 만들기</title>
+<meta name="description" content="매니저 AI + 격리 워커 + 증거 게이트">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../" class="current">주제</a><a href="../../examples/">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>매니저 AI + 워커 AI 팀 (agent-team)</h1><p>한 AI에게 모든 일을 시키면 대화가 길어져 앞 맥락을 잊고, 한 모델의 사용 한도가 먼저 바닥납니다. 그래서 매니저 AI가 일을 쪼개 워커 AI들에게 나눠 주고, 워커는 각자의 폴더에서 만들고, 실행 증거가 있는 결과만 통과시키는 팀 구조를 씁니다.</p><section class="summary-sheet"><h2>프로젝트 요약표</h2><div class="table-wrap"><table class="summary-table"><tbody><tr><th scope="row">제목</th><td>매니저 AI + 워커 AI 팀</td></tr><tr><th scope="row">한 줄 개요</th><td>목표를 넣으면 매니저 AI가 일을 쪼개 워커 AI에 배정하고 실행 증거가 있는 결과만 통과시킵니다.</td></tr><tr><th scope="row">설명</th><td>한 AI에 모든 일을 몰면 맥락을 잊고 사용 한도가 먼저 바닥납니다. 그래서 매니저 AI가 작업을 작은 조각으로 쪼개 남은 할당량을 보고 워커에게 배정하고, 워커는 각자의 격리 폴더에서만 만듭니다. 실행 명령과 exit 0 증거가 없는 결과는 반려하고, 통과한 조각만 사람이 확인해 합칩니다.</td></tr><tr><th scope="row">이런 분께</th><td>① 여러 AI 구독·모델을 함께 쓰며 일을 나눠 맡기고 싶은 분 ② "했다"는 말이 아니라 증거로 완료를 확인하고 싶은 분 ③ 여러 에이전트 협업 구조를 직접 만들어 보고 싶은 분</td></tr><tr><th scope="row">결과물</th><td>매니저 배정표(plan.md), 증거 게이트 검토 기록(review.md, 1차 반려→2차 통과), 배정표·검토 화면(result.png), 워커별 결과 파일</td></tr><tr><th scope="row">필요한 것</th><td>필수 — 노트북(Windows 또는 macOS)과 충전기 · 나눠 맡기고 싶은 일 목록과 각 일의 산출물 · 수업 중 AI 도구는 강의용 계정으로 진행합니다(별도 구독 없이 시작) · 필요한 도구 설치는 수업에서 같이 합니다 · 선택 — 수업 뒤 혼자 이어가려면 본인 AI 구독 하나 · 워커 AI로 함께 쓸 다른 AI 구독과 남은 사용 한도 · GitHub 계정(없으면 수업에서 같이 만듭니다)</td></tr><tr><th scope="row">예상 비용</th><td>수업 당일 추가 비용 0원(AI 도구는 강의용 계정으로 진행). 수업 뒤 혼자 이어가려면 AI 구독 월 $20 안팎. 워커에 다른 모델을 붙이면 그 서비스 요금제·할당량만큼 별도.</td></tr><tr><th scope="row">난이도</th><td>중급 — 역할 분리·격리·할당량 개념과 여러 도구 연결을 다룹니다.</td></tr><tr><th scope="row">3시간 범위</th><td>연습 예제로 흐름을 본 뒤, 구매자의 일 목록으로 매니저가 작업을 쪼개 배정하고 증거 게이트를 통과한 결과만 모으는 흐름을 완성합니다. 완성 기준: 배정표·검토 기록과 실행 증거(exit 0)가 있는 결과 파일이 내 컴퓨터에 남는다. 수업이 끝나기 전에 결과물을 구매자 본인의 git 저장소에 올리고, 강의용 계정은 로그아웃합니다.</td></tr><tr><th scope="row">그다음 단계</th><td>본인 AI 구독을 하나 만들고, 수업에서 올려 둔 git 저장소를 받아 그대로 이어서 만듭니다. 그 뒤 실제 모델 CLI를 워커 명령으로 연결하고, worktree로 폴더 격리를 실제 Git에 적용합니다.</td></tr><tr><th scope="row">배우는 개념</th><td>역할 분리, 작업 폴더 격리, 할당량 배분, 증거 기반 완료, 사람 최종 승인</td></tr><tr><th scope="row">주의할 점</th><td>워커가 스스로 합치거나 밖으로 내보내지 못하게 막고 합치기 전 사람이 확인합니다. 워커에게 비밀 파일(.env·토큰)을 읽지 못하게 합니다. 여러 AI 서비스의 자동화 허용 범위와 월 예산을 먼저 확인합니다.</td></tr><tr><th scope="row">구성도·예시</th><td>아래 구성도, <code>sample/plan.md</code>(배정표), <code>sample/review.md</code>(증거 게이트), <code>sample/result.png</code></td></tr></tbody></table></div></section><h2>실제 시스템 구성도</h2><div class="diagram"><pre class="mermaid">flowchart TB
+    human["사람&lt;br&gt;(목표·승인)"] --&gt;|"할 일 목록"| manager["매니저 AI&lt;br&gt;작업 쪼개기·배정·검수"]
+    manager --&gt;|"위험도·남은 사용량 확인"| quota["모델 배정&lt;br&gt;큰 몫이 큰 일부터"]
+    quota --&gt;|"격리 작업 폴더 지급"| w1["워커 AI 1&lt;br&gt;구현·테스트"]
+    quota --&gt;|"격리 작업 폴더 지급"| w2["워커 AI 2&lt;br&gt;문서·검증"]
+    w1 --&gt;|"결과 + 실행 증거"| gate["증거 게이트&lt;br&gt;증거 없으면 반려"]
+    w2 --&gt;|"결과 + 실행 증거"| gate
+    gate --&gt;|"반려: 다시 만들기"| w1
+    gate --&gt;|"통과"| human2["사람 검토 후 합치기&lt;br&gt;워커는 직접 합치지 못함"]</pre></div><div class="table-wrap"><table><thead><tr><th>블록</th><th>하는 일</th></tr></thead><tbody><tr><td>사람</td><td>무엇을 만들지 목표를 정하고, 최종 합치기만 승인한다</td></tr><tr><td>매니저 AI</td><td>작업을 작은 조각으로 쪼개 "누가 무엇을 할지" 배정표를 만들고 결과를 검수한다</td></tr><tr><td>모델 배정</td><td>워커별 남은 사용량(할당량)을 보고 배정 뒤 남은 양을 줄여 기록한다</td></tr><tr><td>워커 AI</td><td>자기 폴더 안에서만 일하고 결과 파일을 낸다 — 남의 폴더는 건드리지 않는다</td></tr><tr><td>증거 게이트</td><td>실행한 명령과 <code>exit 0</code> 증거를 확인하고, 없으면 반려한다</td></tr><tr><td>합치기</td><td>통과한 조각만 모아 한 결과물로 합친다 — 사람이 최종 확인</td></tr></tbody></table></div><h2>만들어진 결과물</h2><p>모의 워커(실제 모델 호출 없음)가 작업 5건을 배정받아 결과를 내고, 증거 게이트가 1건을 반려했다가 재제작을 통과시킨 기록입니다. 아래는 그 결과물입니다.</p><p><img src="sample/result.png" alt="작은 버전 결과: 배정표와 증거 게이트 검토" loading="lazy"></p><ul><li><a href="sample/plan.md">sample/plan.md</a> — 매니저 배정표 (작업·위험도·비용·담당 워커·남은 할당량)</li><li><a href="sample/review.md">sample/review.md</a> — 증거 게이트 검토 기록 (t03 1차 반려 → 2차 통과)</li><li>워커별 결과 파일은 <code>topics/agent-team/out/workers/&lt;작업id&gt;/result.md</code>에 생깁니다(실행 때마다 다시 만들어짐).</li></ul><h2>코드 (git)</h2><ul><li>작은 버전: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/agent-team/run.py">run.py</a> — 매니저 배정 규칙, 모의 워커, 증거 게이트가 전부 여기에 있습니다.</li><li>테스트: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/tests/test_topic_agent_team.py">../../tests/test_topic_agent_team.py</a></li><li>실행(저장소 맨 위에서): <code>python3 topics/agent-team/run.py</code></li><li>(선택) 실제 모델 붙이기: 환경변수 <code>AGENT_TEAM_WORKER_CMD</code>에 "프롬프트를 표준입력으로 받아 결과를 출력하는 명령"을 넣으면 워커 결과가 그 명령의 출력으로 바뀝니다. 기본값은 꺼짐(모의 실행)입니다.</li></ul><h2>홈페이지</h2><p>공개 홈페이지 없음 (내부 작업 흐름을 위한 도구입니다).</p><h2>꼭 알아야 할 개념</h2><ol><li><strong>역할 분리(매니저 vs 워커)</strong> — 계획·검수하는 AI와 구현만 하는 AI를 나눠, 한 창에 맥락이 섞이는 것을 막습니다.</li><li><strong>작업 폴더 격리</strong> — 워커마다 별도 폴더를 주면 동시에 일해도 서로의 파일을 덮어쓰지 않습니다(Git의 worktree가 대표적).</li><li><strong>할당량 배분</strong> — 한 모델에 몰아 쓰면 한도가 먼저 바닥납니다. 남은 사용량을 보고 나눠 배정합니다.</li><li><strong>증거 기반 완료(증거 게이트)</strong> — 실행 명령과 출력이 있어야 완료로 인정합니다. "했을 것 같다"는 증거가 아닙니다.</li><li><strong>사람 최종 승인</strong> — 워커가 스스로 합치거나 내보내지 못하게 막고, 합치는 순간만 사람이 확인합니다.</li></ol><h2>주의할 점</h2><ul><li>워커 AI가 자기 결과를 직접 합치거나 밖으로 내보내지 못하게 막으세요 — 합치기 전 사람 확인이 안전선입니다.</li><li>워커에게도 비밀 파일(<code>.env</code>, 토큰)은 읽지 못하게 막아야 합니다.</li><li>여러 AI 서비스를 함께 쓸 때는 각 서비스 약관의 자동화 허용 범위와 월 예산을 먼저 확인하세요.</li></ul><section class="artifacts"><h2>샘플 파일 (sample/)</h2><p class="muted">작은 버전을 돌려 나온 결과물 사본입니다. 그림은 바로, 영상은 플레이어로, 문서·데이터는 링크와 짧은 미리보기로 봅니다.</p><div class="artifact-grid"><div class="artifact"><div class="body"><a href="sample/plan.md">plan.md</a> <span class="muted">453 B</span><pre class="snippet"># 매니저 배정표
+
+| 작업 | 위험도 | 비용 | 담당 워커 | 배정 뒤 남은 할당량 |
+| --- | --- | --- | --- | --- |
+| t03 예약 폼 입력 검증 코드 | high | 5 | worker-a | 5 |
+| t02 가격표 페이지 만들기 | normal | 4 | worker-b | 3 |
+| t04 사용 안내 문서 초안 | normal | 3 | worker-a | 2 |
+| t01 랜딩 페이지 문구 초안 | low | 2 | worker-c | 2 |
+| t05 배포 전 체크리스트 | low | 2 | worker-b | 1 |</pre></div></div><div class="artifact"><img src="sample/result.png" alt="result.png" loading="lazy"><div class="body"><a href="sample/result.png">result.png</a> <span class="muted">121071 B</span></div></div><div class="artifact"><div class="body"><a href="sample/review.md">review.md</a> <span class="muted">337 B</span><pre class="snippet"># 증거 게이트 검토 기록
+
+- t03 1차: 반려 (실행 증거가 없음 — 말만으로는 완료가 아님) → 매니저가 worker-a에 재작성 지시
+- t03 2차: 통과 (증거 확인)
+- t02 1차: 통과 (증거 확인)
+- t04 1차: 통과 (증거 확인)
+- t01 1차: 통과 (증거 확인)
+- t05 1차: 통과 (증거 확인)</pre></div></div></div></section><nav class="pager"><a href="../scheduled-posting/">← 승인 기반 예약 발행 + 달력</a><a href="../trading-journal/">매매 일지 + 아침 보고서 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+id,title,cost,risk,first_run_ok
+t01,랜딩 페이지 문구 초안,2,low,yes
+t02,가격표 페이지 만들기,4,normal,yes
+t03,예약 폼 입력 검증 코드,5,high,no
+t04,사용 안내 문서 초안,3,normal,yes
+t05,배포 전 체크리스트,2,low,yes

@@ -1,0 +1,49 @@
+{
+  "calendar_name": "폴라리스쓰리디 채용 일정",
+  "timezone": "Asia/Seoul",
+  "dtstamp": "20261218T000000Z",
+  "uid_domain": "polaris3d-recruit.example",
+  "events": [
+    {
+      "key": "doc-deadline",
+      "start": "2026-12-28T23:59:00",
+      "end": "2026-12-29T00:00:00",
+      "summary": "서류 제출 마감 (폴라리스쓰리디)",
+      "location": "",
+      "description": "직무: 임베디드 펌웨어 엔지니어 / 23:59 KST 마감",
+      "status": "CONFIRMED",
+      "transp": "TRANSPARENT",
+      "alarms": [
+        {"trigger": "-PT24H", "description": "서류 제출 마감 24시간 전"},
+        {"trigger": "-PT2H", "description": "서류 제출 마감 2시간 전"}
+      ]
+    },
+    {
+      "key": "tech-interview-1",
+      "start": "2027-01-06T14:00:00",
+      "end": "2027-01-06T15:00:00",
+      "summary": "1차 기술면접 (폴라리스쓰리디)",
+      "location": "서울 구로구 디지털로31길 62, 6층",
+      "description": "직무: 임베디드 펌웨어 엔지니어",
+      "status": "CONFIRMED",
+      "transp": "OPAQUE",
+      "alarms": [
+        {"trigger": "-PT24H", "description": "1차 기술면접 24시간 전"},
+        {"trigger": "-PT2H", "description": "1차 기술면접 2시간 전"}
+      ]
+    },
+    {
+      "key": "final-result",
+      "start": "2027-01-13T10:00:00",
+      "end": "2027-01-13T10:30:00",
+      "summary": "최종 결과 발표 예정 (폴라리스쓰리디)",
+      "location": "",
+      "description": "직무: 임베디드 펌웨어 엔지니어",
+      "status": "TENTATIVE",
+      "transp": "TRANSPARENT",
+      "alarms": [
+        {"trigger": "-PT1H", "description": "최종 결과 발표 1시간 전"}
+      ]
+    }
+  ]
+}

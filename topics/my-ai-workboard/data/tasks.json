@@ -1,0 +1,7 @@
+[
+  {"id": "w01", "title": "사진 폴더 날짜별 정리", "cost": 2, "risk": "low", "first_run_ok": "yes"},
+  {"id": "w02", "title": "주간 할 일 목록 뽑기", "cost": 3, "risk": "low", "first_run_ok": "yes"},
+  {"id": "w03", "title": "가계부 CSV 월간 요약", "cost": 4, "risk": "normal", "first_run_ok": "no"},
+  {"id": "w04", "title": "블로그 초안 1편 만들기", "cost": 5, "risk": "high", "first_run_ok": "no"},
+  {"id": "w05", "title": "좋아하는 사이트 모아보기 페이지", "cost": 6, "risk": "normal", "first_run_ok": "yes"}
+]

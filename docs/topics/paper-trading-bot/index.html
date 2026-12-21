@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모의 매매 봇 — AI로 같이 만들기</title>
+<meta name="description" content="가상 데이터에 규칙 하나를 돌려보기 (교육용)">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../" class="current">주제</a><a href="../../examples/">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><div class="notice">교육용 · 투자 조언 아님 — 소프트웨어를 만드는 구조를 배우는 자료이며, 실제 계좌·잔고·수익과 무관합니다.</div><h1>모의 매매 봇 — 종가·이동평균 규칙 하나로 돌려보기 (paper-trading-bot)</h1><blockquote><p><strong>이 주제는 소프트웨어 만들기 연습입니다. 투자 조언이 아닙니다.</strong> 실제 거래소, 계정, API 키, 실제 돈은 전혀 쓰지 않습니다. 수익을 보장하는 전략도 없습니다. 데이터는 전부 지어낸 것이고, 이 숫자들은 실제 시장과는 아무 상관이 없습니다. 이렇게 단순한 규칙은 오르내림이 잦은 가격에서는 수수료에 대체로 밀립니다.</p></blockquote><p>가상의 가격 데이터(CSV)에 규칙 하나를 적용해 사고 팔기를 흉내 내는 프로그램입니다. 주문이 나올 때마다 주문 금액의 0.1%를 수수료로 냅니다. "프로그램이 데이터를 읽어 규칙대로 판단하고 기록까지 남긴다"는 봇의 전체 구조를 가장 작은 크기로 경험합니다.</p><section class="summary-sheet"><h2>프로젝트 요약표</h2><div class="table-wrap"><table class="summary-table"><tbody><tr><th scope="row">제목</th><td>모의 매매 봇 (교육용)</td></tr><tr><th scope="row">한 줄 개요</th><td>가상 가격 데이터를 넣으면 규칙 하나로 사고팔기를 흉내 내고 주문 장부와 결과 보고서를 남깁니다.</td></tr><tr><th scope="row">설명</th><td>날짜·종가 두 열의 가상 가격에 "종가가 3일 이동평균 위면 사고, 아래면 판다"는 규칙 하나를 하루씩 적용합니다. 이미 샀으면 또 사지 않고 안 샀으면 팔지 않게 포지션을 지키며, 주문마다 0.1% 수수료를 떼어 주문 장부에 한 줄씩 쌓습니다. 기간·규칙·주문 수·최종 자산·수익률과 "투자 조언 아님" 문구를 결과 보고서로 정리합니다.</td></tr><tr><th scope="row">이런 분께</th><td>① 프로그램이 데이터를 읽어 규칙대로 판단하는 구조를 배우고 싶은 입문자 ② 백테스트가 무엇인지 실제 돈 없이 경험하고 싶은 분 ③ 수수료가 결과에 미치는 영향을 눈으로 보고 싶은 분</td></tr><tr><th scope="row">결과물</th><td>주문 기록 22건이 담긴 주문 장부(orders.csv), 최종 자산·수익률이 담긴 결과 보고서(report.md), 결과 화면(result.png)</td></tr><tr><th scope="row">필요한 것</th><td>필수 — 노트북(Windows 또는 macOS)과 충전기 · 시험할 가격 데이터 CSV(가상 또는 공개 시세)와 적용할 규칙 · 수업 중 AI 도구는 강의용 계정으로 진행합니다(별도 구독 없이 시작) · 필요한 도구 설치는 수업에서 같이 합니다 · 선택 — 수업 뒤 혼자 이어가려면 본인 AI 구독 하나 · 실제 공개 시세를 내려받을 때 쓰는 데이터 제공처 계정 · GitHub 계정(없으면 수업에서 같이 만듭니다)</td></tr><tr><th scope="row">예상 비용</th><td>수업 당일 추가 비용 0원(AI 도구는 강의용 계정으로 진행). 수업 뒤 혼자 이어가려면 AI 구독 월 $20 안팎.</td></tr><tr><th scope="row">난이도</th><td>입문 — 파이썬을 거의 몰라도 규칙과 결과를 읽으며 따라올 수 있습니다.</td></tr><tr><th scope="row">3시간 범위</th><td>연습 예제로 흐름을 본 뒤, 구매자가 정한 규칙 하나를 자기 가격 데이터에 적용해 모의 주문 장부와 결과 보고서를 완성합니다. 완성 기준: 수수료가 반영된 주문 장부와 결과 보고서 파일이 내 컴퓨터에 남는다. 수업이 끝나기 전에 결과물을 구매자 본인의 git 저장소에 올리고, 강의용 계정은 로그아웃합니다.</td></tr><tr><th scope="row">그다음 단계</th><td>본인 AI 구독을 하나 만들고, 수업에서 올려 둔 git 저장소를 받아 그대로 이어서 만듭니다. 그 뒤 규칙을 두세 개로 늘려 비교하고, 실제 공개 시세 CSV로 바꿔 돌려 봅니다.</td></tr><tr><th scope="row">배우는 개념</th><td>종가, 이동평균, 매매 규칙(시그널), 포지션, 모의 거래(백테스트), 수수료</td></tr><tr><th scope="row">주의할 점</th><td>교육용이며 투자 조언이 아닙니다. 실제 거래소·계좌·실제 돈과 무관하고 데이터는 전부 가상입니다. 단순 규칙은 수수료에 밀려 손실로 끝나기 쉬우니 결과를 미래의 약속으로 읽으면 안 됩니다. 실거래 API를 붙이면 키는 환경변수로만 읽고 주문 권한은 사람 승인 뒤에만 엽니다.</td></tr><tr><th scope="row">구성도·예시</th><td>아래 구성도, <code>sample/report.md</code>(결과 보고서), <code>sample/orders.csv</code>(주문 기록), <code>sample/result.png</code></td></tr></tbody></table></div></section><h2>실제 시스템 구성도</h2><p>실제 매매 도구가 따라가는 구조와 같고, 작은 버전은 거래소 자리를 "가상 가격 + 모의 주문"으로 바꿔 돌려 봅니다.</p><div class="diagram"><pre class="mermaid">flowchart TB
+    data["시세 데이터&lt;br&gt;(실제: 공개 시세 / 작은 버전: 가상 CSV)"] --&gt;|"하루씩 종가"| decide["규칙 판단&lt;br&gt;종가 vs 3일 이동평균"]
+    decide --&gt;|"사고 팔기 신호"| order["주문 만들기&lt;br&gt;(실제: 사람 승인 뒤 거래소로)"]
+    order --&gt;|"체결"| ledger["기록·보고&lt;br&gt;주문 장부 · 결과 보고서"]</pre></div><div class="table-wrap"><table><thead><tr><th>블록</th><th>하는 일 (작은 버전에서는)</th></tr></thead><tbody><tr><td>시세 데이터</td><td>날짜·종가 두 열의 가상 가격 62거래일. 실제 시세가 아닌 연습용 숫자</td></tr><tr><td>규칙 판단 (decide)</td><td>종가가 3일 이동평균 위면 <code>buy</code>, 아래면 <code>sell</code>, 데이터가 3일 미만이면 <code>hold</code></td></tr><tr><td>주문 만들기 (simulate)</td><td>이미 샀으면 또 사지 않고, 안 샀으면 팔지 않게 상태(포지션)를 지키며 하루씩 적용. 주문마다 수수료 0.1%</td></tr><tr><td>주문 장부 (orders.csv)</td><td>날짜·행동·가격·수량·남은 현금을 한 줄씩 누적</td></tr><tr><td>결과 보고서 (report.md)</td><td>기간·규칙·주문 수·최종 자산·수익률과 "투자 조언 아님" 문구</td></tr></tbody></table></div><h2>만들어진 결과물</h2><p>62거래일 오르내림이 잦은 가상 가격에 규칙 하나를 적용한 결과 — 모의 주문 22번, 최종 자산 979,184원(−2.08%)으로 끝났습니다. 단순 규칙이 수수료에 밀리는 모습이 그대로 보입니다.</p><p><img src="sample/result.png" alt="모의 매매 결과 보고서와 주문 기록" loading="lazy"></p><ul><li><a href="sample/report.md">sample/report.md</a> — 결과 보고서</li><li><a href="sample/orders.csv">sample/orders.csv</a> — 주문 기록 22건 전체</li></ul><h2>코드 (git)</h2><ul><li>작은 버전: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/paper-trading-bot/run.py">run.py</a> — 규칙·수수료 결은 <code>MA_DAYS</code>(3), <code>START_CASH</code>, <code>FEE_RATE</code>(0.001)</li><li>테스트: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/tests/test_topic_paper_trading_bot.py">../../tests/test_topic_paper_trading_bot.py</a></li><li>실행(저장소 맨 위에서): <code>python3 topics/paper-trading-bot/run.py</code></li><li>입력 데이터: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/paper-trading-bot/data/sample-prices.csv">data/sample-prices.csv</a> — 지어낸 가상 가격</li></ul><h2>홈페이지</h2><p>공개 홈페이지 없음 (연습용 프로그램입니다).</p><h2>꼭 알아야 할 개념</h2><ol><li><strong>종가</strong> — 하루의 마지막 가격. 이 주제에서는 하루를 종가 하나로만 봅니다.</li><li><strong>이동평균</strong> — 최근 며칠 가격의 평균(여기서는 3일). 규칙의 기준선이 됩니다.</li><li><strong>매매 규칙(시그널)</strong> — 언제 사고 팔지 미리 정한 조건. 이 봇은 규칙이 딱 하나입니다.</li><li><strong>포지션</strong> — 지금 샀는지(보유) 아닌지(현금) 상태. 중복 매수·빈손 매도를 막습니다.</li><li><strong>모의 거래(백테스트)</strong> — 과거 데이터에 규칙을 적용해 결과를 흉내 내는 것. 실제 돈 없이 연습합니다.</li><li><strong>수수료</strong> — 주문할 때 거래 금액에서 떼어가는 돈(주문마다 0.1%). 오르내림이 잦으면 결과를 갉아먹는 걸 눈으로 봅니다.</li></ol><h2>주의할 점</h2><ul><li>실제 거래·실제 계좌와 아무 관련이 없습니다. 가상 데이터 연습이며 투자 조언이 아닙니다.</li><li>이렇게 단순한 규칙은 수수료에 밀려 손실로 끝나기 쉽습니다 — 결과를 미래의 약속으로 읽으면 안 됩니다.</li><li>실거래 API를 붙일 계획이 생기면 키는 환경변수로만 읽고, 주문 권한은 사람 승인 뒤에만 열어야 합니다.</li></ul><section class="artifacts"><h2>샘플 파일 (sample/)</h2><p class="muted">작은 버전을 돌려 나온 결과물 사본입니다. 그림은 바로, 영상은 플레이어로, 문서·데이터는 링크와 짧은 미리보기로 봅니다.</p><div class="artifact-grid"><div class="artifact"><div class="body"><a href="sample/orders.csv">orders.csv</a> <span class="muted">834 B</span><pre class="snippet">date,action,price,units,cash_after
+2026-01-06,buy,1000.0,999.0,0
+2026-01-08,sell,999.0,999.0,997003
+2026-01-13,buy,996.0,1000.006,0
+2026-01-19,sell,1003.0,1000.006,1002003
+2026-01-20,buy,1005.0,996.0209,0
+2026-01-22,sell,1003.0,996.0209,998010
+2026-01-29,buy,997.0,1000.012,0
+2026-01-30,sell,995.0,1000.012,994017
+2026-02-02,buy,997.0,996.0109,0
+2026-02-10,sell,1003.0,996.0109,998000
+2026-02-12,buy,1006.0,991.0556,0
+…</pre></div></div><div class="artifact"><div class="body"><a href="sample/report.md">report.md</a> <span class="muted">604 B</span><pre class="snippet"># 모의 매매 결과 보고서
+
+- 기간: 2026-01-02 ~ 2026-03-30 (거래일 62일)
+- 규칙: 종가가 3일 이동평균 위면 사고, 아래면 판다
+- 수수료: 주문 금액의 0.1%를 주문마다 냅니다
+- 모의 주문: 22번
+- 최종 자산: 979,184원 (시작 1,000,000원, -2.08%)
+
+&gt; 이 보고서는 지어낸 가상 데이터로 돌린 소프트웨어 연습 결과입니다. 투자 조언이 아닙니다.
+&gt; 이 숫자들은 실제 시장과는 아무 상관이 없습니다.
+&gt; 이렇게 단순한 규칙은 오르내림이 잦은 가격에서는 수수료에 대체로 밀립니다.</pre></div></div><div class="artifact"><img src="sample/result.png" alt="result.png" loading="lazy"><div class="body"><a href="sample/result.png">result.png</a> <span class="muted">107222 B</span></div></div></div></section><nav class="pager"><a href="../trading-journal/">← 매매 일지 + 아침 보고서</a><a href="../craft-stall-queue/">좌판 사이트 — 좌석 5석과 대기열 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

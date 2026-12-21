@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매매 일지 + 아침 보고서 — AI로 같이 만들기</title>
+<meta name="description" content="읽기 전용 일지·위험 신호·아침 보고서 (교육용)">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../" class="current">주제</a><a href="../../examples/">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><div class="notice">교육용 · 투자 조언 아님 — 소프트웨어를 만드는 구조를 배우는 자료이며, 실제 계좌·잔고·수익과 무관합니다.</div><h1>매매 일지 자동 기록 + 아침 보고서 (trading-journal)</h1><blockquote><p><strong>이 주제는 소프트웨어를 만드는 구조에 대한 교육 자료이며, 투자 조언이 아닙니다.</strong> 수익 보장이나 매매 전략 추천이 전혀 없고, 계좌·잔고·수익 숫자는 일절 다루지 않습니다.</p></blockquote><p>거래소 웹 화면에서 주문을 넣고 나면 며칠 뒤에는 "왜 저 가격에 들어갔지?"를 복기하기 어렵고, 거래소의 최근 내역 조회 기간이 지나면 기록이 끊깁니다. 그래서 <strong>주문 판단은 사람이 하고, 기록·위험 신호·아침 보고서만 기계가 읽기 전용으로 돕는</strong> 개인용 복기 도구를 만듭니다.</p><section class="summary-sheet"><h2>프로젝트 요약표</h2><div class="table-wrap"><table class="summary-table"><tbody><tr><th scope="row">제목</th><td>매매 일지 + 아침 보고서 (교육용)</td></tr><tr><th scope="row">한 줄 개요</th><td>체결 내역을 넣으면 누적 매매 일지와 위험 신호, 아침 복기 보고서 한 장이 나옵니다.</td></tr><tr><th scope="row">설명</th><td>주문 판단은 사람이 하고 기록·위험 신호·보고서만 기계가 읽기 전용으로 돕습니다. 공개 시세로 기준선을 보여 줄 뿐 주문 기능은 없고, 체결 내역을 내 컴퓨터에 계속 덧붙여 거래소 조회 기간이 지나도 이어 봅니다. 정해 둔 규칙(분할 진입·장기 보유·하루 손실 한도)에 걸리는 거래를 표시하고 매일 아침 HTML 보고서 한 장으로 복기합니다.</td></tr><tr><th scope="row">이런 분께</th><td>① 매매를 복기하는 습관을 만들고 싶은 개인 투자자 ② 기록·분석은 자동화하되 주문은 직접 하고 싶은 분 ③ 읽기 전용·사람 승인 구조를 배우고 싶은 분</td></tr><tr><th scope="row">결과물</th><td>아침 복기 HTML 보고서(morning_report.html), 위험 신호가 표시된 누적 매매 일지(journal.csv), 보고서 화면(result.png)</td></tr><tr><th scope="row">필요한 것</th><td>필수 — 노트북(Windows 또는 macOS)과 충전기 · 내 체결 내역 CSV 내보내기(민감 정보를 지운 사본) · 수업 중 AI 도구는 강의용 계정으로 진행합니다(별도 구독 없이 시작) · 필요한 도구 설치는 수업에서 같이 합니다 · 선택 — 수업 뒤 혼자 이어가려면 본인 AI 구독 하나 · 실제 공개 시세를 읽기 전용으로 붙일 때 쓰는 시세 API 키 · GitHub 계정(없으면 수업에서 같이 만듭니다)</td></tr><tr><th scope="row">예상 비용</th><td>수업 당일 추가 비용 0원(AI 도구는 강의용 계정으로 진행). 수업 뒤 혼자 이어가려면 AI 구독 월 $20 안팎.</td></tr><tr><th scope="row">난이도</th><td>중급 — 매매·선물 용어와 위험 신호 규칙을 이해해야 합니다.</td></tr><tr><th scope="row">3시간 범위</th><td>연습 예제로 흐름을 본 뒤, 구매자의 체결 내역 CSV로 위험 신호가 표시된 매매 일지와 아침 복기 보고서 한 장을 만듭니다. 주문 기능 없이 읽기 전용 일지와 보고서만 만듭니다. 완성 기준: 위험 신호가 붙은 일지와 보고서 파일이 내 컴퓨터에 남는다. 수업이 끝나기 전에 결과물을 구매자 본인의 git 저장소에 올리고, 강의용 계정은 로그아웃합니다.</td></tr><tr><th scope="row">그다음 단계</th><td>본인 AI 구독을 하나 만들고, 수업에서 올려 둔 git 저장소를 받아 그대로 이어서 만듭니다. 그 뒤 공개 시세를 읽기 전용으로 붙여 기준선을 표시하고, 위험 신호 규칙을 내 매매 습관에 맞게 바꿉니다.</td></tr><tr><th scope="row">배우는 개념</th><td>사람–기계 경계선, 읽기 전용 경로 분리, 누적 원장, 위험 신호 규칙, 정산 대조</td></tr><tr><th scope="row">주의할 점</th><td>교육용이며 투자 조언이 아닙니다. 계좌·잔고·수익 숫자나 실제 계좌 정보는 다루지 않고 데이터는 전부 가상입니다. 실거래를 연결해도 읽기 전용 API 키만 쓰고 출금 권한은 켜지 않습니다. 선물·파생상품은 원금 손실 위험이 있습니다.</td></tr><tr><th scope="row">구성도·예시</th><td>아래 구성도, <code>sample/morning_report.html</code>(아침 보고서), <code>sample/result.png</code></td></tr></tbody></table></div></section><h2>실제 시스템 구성도</h2><div class="diagram"><pre class="mermaid">flowchart TB
+    mkt["공개 시세·차트&lt;br&gt;(자동 수집, 읽기 전용)"] --&gt;|"규칙·기준선 표시"| human["사람 판단·승인&lt;br&gt;주문은 사람이 직접"]
+    human --&gt;|"주문"| ex["거래소 (Gate.io)&lt;br&gt;USDT 무기한 선물"]
+    ex --&gt;|"체결 내역"| journal["누적 매매 일지&lt;br&gt;내 컴퓨터에 계속 쌓음"]
+    journal --&gt;|"위험 신호 규칙"| flags["위험 신호 계산&lt;br&gt;분할 진입·장기 보유·일일 손실"]
+    flags --&gt;|"매일 아침 1장"| report["아침 HTML 보고서&lt;br&gt;사람이 복기"]
+    journal -.-&gt;|"평균가·한계선 표시(보기 전용)"| mkt</pre></div><p>가장 중요한 설계 원칙: <strong>수집·일지·분석·보고서는 전부 읽기 전용</strong>이고, 실제 주문 경로와는 완전히 분리돼 있습니다.</p><div class="table-wrap"><table><thead><tr><th>블록</th><th>하는 일</th></tr></thead><tbody><tr><td>공개 시세·차트</td><td>시세를 읽어 기준선(평균가·한계선)을 보여줄 뿐, 주문 기능이 없다</td></tr><tr><td>사람 판단·승인</td><td>수량·가격을 직접 정해 주문을 승인한다 — 기계가 대신 누르지 않는다</td></tr><tr><td>거래소 (Gate.io)</td><td>해외 암호화폐 거래소의 USDT 무기한 선물. SOXL도 이 거래소의 선물 종목명(미국 ETF가 아님)</td></tr><tr><td>누적 매매 일지</td><td>체결 내역을 내 컴퓨터에 계속 덧붙여 저장한다 — 거래소 조회 기간이 지나도 이어 보인다</td></tr><tr><td>위험 신호 계산</td><td>정해둔 규칙(분할 진입 과다, 손실 거래 장기 보유, 하루 손실 한도)에 걸리는 거래를 표시한다</td></tr><tr><td>아침 HTML 보고서</td><td>전날 요약·최대 이익/손실 거래·위험 신호를 한 장으로 만들어 아침에 읽는다</td></tr></tbody></table></div><h2>만들어진 결과물</h2><p>지어낸 가상 체결 10건(2026-12-07~08)으로 일지 원장 7건, 위험 신호 4건, 아침 보고서 1장을 만든 결과입니다. 숫자는 전부 가상 데이터이며 실제 계좌·잔고·수익과 무관합니다.</p><p><img src="sample/result.png" alt="아침 매매 복기 보고서 (가상 데이터)" loading="lazy"></p><ul><li><a href="sample/morning_report.html">sample/morning_report.html</a> — 아침 보고서 (브라우저로 열면 그대로 보입니다)</li><li>일지 원장 <code>out/journal.csv</code>는 실행 때마다 다시 만들어지는 출력입니다(저장소에 넣지 않음).</li></ul><h2>코드 (git)</h2><ul><li>작은 버전: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/trading-journal/run.py">run.py</a> — 체결 읽기 → 매매 기록 묶기 → 위험 신호 규칙 → HTML 보고서</li><li>테스트: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/tests/test_topic_trading_journal.py">../../tests/test_topic_trading_journal.py</a></li><li>실행(저장소 맨 위에서): <code>python3 topics/trading-journal/run.py</code></li><li>입력 데이터: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/trading-journal/data/fills.csv">data/fills.csv</a> — 전부 지어낸 체결 기록</li></ul><h2>홈페이지</h2><p>공개 홈페이지 없음 (개인 복기 도구입니다).</p><h2>꼭 알아야 할 개념</h2><ol><li><strong>사람–기계 경계선</strong> — 기록·정리·시각화는 기계가 하고, 돈이 나가는 주문 승인만 사람이 한다.</li><li><strong>읽기 전용 경로 분리</strong> — 일지·보고서 코드에 주문 권한 자체를 주지 않는다. 코드를 잘못 고쳐도 주문이 나갈 수 없다.</li><li><strong>누적 원장(덧붙이기만 하는 일지)</strong> — 체결을 내 컴퓨터에 계속 쌓아 몇 달 치 패턴을 숫자로 돌아본다.</li><li><strong>위험 신호 규칙</strong> — 분할 진입 횟수, 손실 거래 보유 시간, 하루 손실 한도 같은 내 규칙을 코드로 표시한다.</li><li><strong>정산 대조</strong> — 보고서 숫자는 거래소 정산 합계와 매일 대조해야 믿을 수 있다.</li></ol><h2>주의할 점</h2><ul><li>이 도구는 주문 기능이 없는 읽기 전용입니다. 실거래를 연결할 때도 읽기 전용(Read-only) API 키만 쓰고, 출금 권한은 절대 켜지 않습니다.</li><li>데이터는 가상입니다. 실제 계좌·잔고·수익을 저장소에 올리지 마세요.</li><li>선물·파생상품 거래는 원금 손실 위험이 있습니다 — 이 주제는 프로그램 만들기 연습이며 투자 조언이 아닙니다.</li></ul><section class="artifacts"><h2>샘플 파일 (sample/)</h2><p class="muted">작은 버전을 돌려 나온 결과물 사본입니다. 그림은 바로, 영상은 플레이어로, 문서·데이터는 링크와 짧은 미리보기로 봅니다.</p><div class="artifact-grid"><div class="artifact"><iframe src="sample/morning_report.html" title="morning_report.html" loading="lazy"></iframe><div class="body"><a href="sample/morning_report.html">morning_report.html</a> <span class="muted">2529 B</span></div></div><div class="artifact"><img src="sample/result.png" alt="result.png" loading="lazy"><div class="body"><a href="sample/result.png">result.png</a> <span class="muted">219134 B</span></div></div></div></section><nav class="pager"><a href="../agent-team/">← 매니저 AI + 워커 AI 팀</a><a href="../paper-trading-bot/">모의 매매 봇 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

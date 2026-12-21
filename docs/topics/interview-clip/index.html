@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인터뷰 클립 + 안전 영역 자막 — AI로 같이 만들기</title>
+<meta name="description" content="문장 하나 = 클립 하나, 자막은 안전 영역 안에">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../" class="current">주제</a><a href="../../examples/">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>주제 5. 인터뷰 영상 문장 자르기와 안전 영역 자막 (interview-clip)</h1><p>긴 인터뷰 영상을 자막 문장의 시각에 맞춰 잘라 세로(1080x1920) 클립으로 만들고, 자막을 피드에서 잘리지 않는 <strong>안전 영역</strong> 안쪽에 넣어 굽는 도구입니다.</p><section class="summary-sheet"><h2>프로젝트 요약표</h2><div class="table-wrap"><table class="summary-table"><tbody><tr><th scope="row">제목</th><td>인터뷰 클립 + 안전 영역 자막</td></tr><tr><th scope="row">한 줄 개요</th><td>긴 인터뷰 영상과 자막 시각을 넣으면 문장 단위 세로 클립과 안전 영역 안 자막이 나옵니다.</td></tr><tr><th scope="row">설명</th><td>쓸 수 있는 권한이 있는 인터뷰 원본에서 필요한 구간만 다시 인코딩 없이 복사해 옵니다. 자막 문장이 시작·끝나는 시각에 맞춰 20~120초 길이로 자르고, 위에 화자·인용, 가운데 원본 화면, 아래에 자막·출처를 놓아 1080x1920 세로 클립을 만듭니다. 자막이 안전 영역을 벗어나면 빌드를 실패시키고, 통과한 클립만 사람이 확인해 게시합니다.</td></tr><tr><th scope="row">이런 분께</th><td>① 긴 인터뷰·강연을 세로 쇼츠·릴스로 나누고 싶은 분 ② 자막이 피드에서 잘리는 문제를 없애고 싶은 크리에이터 ③ 영상 자르기를 자동화하고 싶은 입문자</td></tr><tr><th scope="row">결과물</th><td>1080x1920 세로 클립 4개(각 1.5~2초, clip-01.mp4 포함), 클립 한 장면(clip-01-frame.png)</td></tr><tr><th scope="row">필요한 것</th><td>필수 — 노트북(Windows 또는 macOS)과 충전기 · 내가 사용 권한을 가진 인터뷰 영상 한 편과 그 자막 파일(SRT) · 수업 중 AI 도구는 강의용 계정으로 진행합니다(별도 구독 없이 시작) · 필요한 도구 설치는 수업에서 같이 합니다 · 선택 — 수업 뒤 혼자 이어가려면 본인 AI 구독 하나 · 클립을 올릴 본인 채널 계정(실제 게시는 직접) · GitHub 계정(없으면 수업에서 같이 만듭니다)</td></tr><tr><th scope="row">예상 비용</th><td>수업 당일 추가 비용 0원(AI 도구는 강의용 계정으로 진행). 수업 뒤 혼자 이어가려면 AI 구독 월 $20 안팎.</td></tr><tr><th scope="row">난이도</th><td>중급 — ffmpeg와 자막 시각 개념을 다루므로 영상 도구에 익숙해야 편합니다.</td></tr><tr><th scope="row">3시간 범위</th><td>연습 예제로 흐름을 본 뒤, 권한이 있는 인터뷰 영상 한 편에서 안전 영역 자막을 지킨 세로 클립 서너 개를 만듭니다. 완성 기준: 안전 영역 검사를 통과한 클립 파일들이 내 컴퓨터에 남는다. 수업이 끝나기 전에 결과물을 구매자 본인의 git 저장소에 올리고, 강의용 계정은 로그아웃합니다.</td></tr><tr><th scope="row">그다음 단계</th><td>본인 AI 구독을 하나 만들고, 수업에서 올려 둔 git 저장소를 받아 그대로 이어서 만듭니다. 그 뒤 실제 인터뷰 SRT를 넣어 자동 컷 목록을 만들고, 채널별 안전 영역·자막 스타일을 바꿔 봅니다.</td></tr><tr><th scope="row">배우는 개념</th><td>안전 영역, 문장 경계 컷, 무손실 구간 복사, 자막 굽기, 빌드 실패 검사</td></tr><tr><th scope="row">주의할 점</th><td>남의 영상을 허락 없이 잘라 올리면 저작권 위반입니다. 출처와 날짜를 화면에 표기하고 재편집·재배포 권한을 확인합니다. 인터뷰는 원래 말을 그대로 쓰고 음성 합성으로 말을 바꾸지 않습니다.</td></tr><tr><th scope="row">구성도·예시</th><td>아래 구성도, <code>sample/clip-01-frame.png</code>(한 장면), <code>sample/clip-01.mp4</code>(클립 1)</td></tr></tbody></table></div></section><h2>실제 시스템 구성도</h2><div class="diagram"><pre class="mermaid">flowchart TB
+    src["공개 소스 영상&lt;br&gt;(인터뷰 원본)"] --&gt;|"주소만 넘기기"| fetch["구간 무손실 내려받기&lt;br&gt;(잘라 쓸 구간만 복사)"]
+    fetch --&gt;|"원본 파일 + 기록"| cut["문장 경계 판정&lt;br&gt;(문장 시각에 맞춰 20~120초 컷)"]
+    cut --&gt;|"컷 목록"| render["세로 프레임 구성&lt;br&gt;위: 화자·인용 / 중간: 원본 화면 / 아래: 자막·출처"]
+    render --&gt;|"완성 클립"| zone["안전 영역 검사&lt;br&gt;(글자가 벗어나면 빌드 실패)"]
+    zone --&gt;|"통과한 클립만"| human["사람 승인"]
+    human --&gt;|"승인된 것만"| pub["쇼츠·릴스 채널 게시"]</pre></div><div class="table-wrap"><table><thead><tr><th>블록</th><th>하는 일</th></tr></thead><tbody><tr><td>공개 소스 영상</td><td>내가 쓸 수 있는 권한이 있는 인터뷰 영상을 고릅니다.</td></tr><tr><td>구간 무손실 내려받기</td><td>쓸 구간만 다시 인코딩 없이 복사해 옵니다. 화질이 두 번 깎이는 일을 막습니다.</td></tr><tr><td>문장 경계 판정</td><td>자막 문장이 시작·끝나는 시각에 맞춰 컷 길이를 정합니다. 보통 20~120초.</td></tr><tr><td>세로 프레임 구성</td><td>위쪽에 화자와 인용 한 줄, 가운데에 원본 화면 전체 폭, 아래쪽에 자막과 출처를 놓습니다.</td></tr><tr><td>안전 영역 검사</td><td>완성된 장면을 검사해 글자가 안전 영역 밖으로 나가면 빌드를 실패시킵니다.</td></tr><tr><td>사람 승인 · 게시</td><td>사람이 확인한 뒤에만 채널에 올립니다.</td></tr></tbody></table></div><h2>만들어진 결과물</h2><p>작은 버전은 ffmpeg로 만든 8초 샘플 영상(테스트 패턴 + 소리)을 가상 자막 4문장 시각에 맞춰 잘라 1080x1920 클립 4개(각 1.5~2초)를 만들었습니다. 자막은 y 1290 위치, 50px 글꼴로 상하 285px 안전 영역 안쪽에 놓입니다.</p><ul><li>클립 1 예시 (1.5초, 1080x1920): <a href="sample/clip-01.mp4">sample/clip-01.mp4</a></li><li>클립 1 한 장면:</li></ul><p><img src="sample/clip-01-frame.png" alt="인터뷰 클립 한 장면" loading="lazy"></p><h2>코드 (git)</h2><ul><li>실행 코드: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/interview-clip/run.py">run.py</a></li><li>테스트: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/tests/test_topic_interview_clip.py">tests/test_topic_interview_clip.py</a></li><li>실행 명령 (저장소 맨 위에서):</li></ul><pre><code class="language-bash">python3 topics/interview-clip/run.py</code></pre><h2>홈페이지</h2><p>공개 홈페이지 없음</p><h2>꼭 알아야 할 개념</h2><ol><li><strong>안전 영역 (Safe Zone)</strong> — 1080x1920 화면을 피드에서 4:5로 잘라 보여줄 때 잘리지 않는 가운데 띠. 위아래 1080×(16−12.5)/16 = 285px씩 확보합니다. 하단 버튼·설명 UI까지 고려하면 더 넓게 잡습니다.</li><li><strong>문장 경계 컷</strong> — 자막 문장이 시작하고 끝나는 시각에 맞춰 영상을 자르는 방식. 말이 중간에 끊기는 클립을 막습니다.</li><li><strong>무손실 구간 복사</strong> — 다시 인코딩하지 않고 구간만 복사해 오는 방법. 우리가 만질 때 화질은 마지막 한 번만 깎입니다.</li><li><strong>자막 굽기 (Burn-in)</strong> — 자막을 글자가 아닌 화면 픽셀로 영상에 새겨 넣는 방식. 어떤 플레이어에서도 같은 위치에 보입니다.</li><li><strong>빌드 실패 검사</strong> — 자막 위치가 안전 영역을 벗어나면 영상을 만들지 않고 멈추는 관문. 나중에 다시 고치는 비용을 줄입니다.</li></ol><h2>주의할 점</h2><ul><li>남의 영상을 허락 없이 잘라 올리면 저작권 위반입니다. 출처와 날짜를 화면에 표기하고, 재편집·재배포 권한을 확인하세요.</li><li>인터뷰 클립은 원래 말을 그대로 씁니다. 음성을 새로 합성하거나 말을 바꿔 넣는 편집은 하지 않습니다.</li><li>자막이 안전 영역을 벗어나면 피드에서 글자가 잘려 보입니다. 검사 관문을 통과한 영상만 올립니다.</li></ul><section class="artifacts"><h2>샘플 파일 (sample/)</h2><p class="muted">작은 버전을 돌려 나온 결과물 사본입니다. 그림은 바로, 영상은 플레이어로, 문서·데이터는 링크와 짧은 미리보기로 봅니다.</p><div class="artifact-grid"><div class="artifact"><img src="sample/clip-01-frame.png" alt="clip-01-frame.png" loading="lazy"><div class="body"><a href="sample/clip-01-frame.png">clip-01-frame.png</a> <span class="muted">216223 B</span></div></div><div class="artifact"><video controls preload="metadata" src="sample/clip-01.mp4"></video><div class="body"><a href="sample/clip-01.mp4">clip-01.mp4</a> <span class="muted">419704 B</span></div></div></div></section><nav class="pager"><a href="../blog-draft/">← 자료 → 사실 검증 → 블로그 초안</a><a href="../scheduled-posting/">승인 기반 예약 발행 + 달력 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+records/
+.hih/
+.env
+.env.*
+__pycache__/
+node_modules/
+.DS_Store
+examples/*/output/
+examples/shorts/build/
+topics/*/out/
+.verify/
+

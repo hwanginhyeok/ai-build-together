@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>내 도구 상자 업무판 (예시 화면 · 가상 데이터)</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 24px; background: #ffffff; color: #1a1f2e;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.45;
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+    border-bottom: 1px solid #d7dde6; padding-bottom: 12px;
+  }
+  h1 { font-size: 20px; margin: 0; }
+  .sub { font-size: 12.5px; color: #5b6472; margin: 2px 0 0; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    border: 1px solid #d7dde6; background: #f2f5f9; color: #1a1f2e;
+  }
+  .pill.bell { background: #e8eefc; border-color: #1d4ed8; color: #1d4ed8; }
+  .pill.wake { background: #e6f4ee; border-color: #0e7a52; color: #0e7a52; }
+  .gate {
+    background: #fdf3e3; border: 1px solid #b45309; color: #7c4a03;
+    border-radius: 8px; padding: 8px 12px; font-size: 12.5px; margin-bottom: 14px;
+  }
+  .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .col {
+    background: #f6f8fb; border: 1px solid #d7dde6; border-radius: 10px;
+    padding: 10px; min-height: 240px;
+  }
+  .col h2 { font-size: 14.5px; margin: 0 0 8px; display: flex; justify-content: space-between; }
+  .cnt { color: #5b6472; font-weight: 700; }
+  .card {
+    background: #ffffff; border: 1px solid #d7dde6; border-radius: 8px;
+    padding: 8px 10px; margin-bottom: 8px;
+  }
+  .cid { font-size: 11.5px; font-weight: 800; color: #1d4ed8; }
+  .ctitle { font-size: 13.5px; font-weight: 700; margin: 2px 0; }
+  .cmeta { font-size: 11.5px; color: #0e7a52; font-weight: 600; }
+  .cdetail { font-size: 11.5px; color: #5b6472; margin-top: 3px; }
+  .foot {
+    margin-top: 12px; font-size: 12px; color: #5b6472;
+    border-top: 1px solid #e2e8f0; padding-top: 8px;
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>내 도구 상자 업무판 <span style="font-size:12.5px;color:#5b6472;font-weight:600;">(예시 화면 · 가상 데이터)</span></h1>
+      <p class="sub">갱신 시각: 2026-12-18 09:00 · 마지막 병합: main (93a00bd) · 브랜치: feat/c01-board-bell</p>
+    </div>
+    <div class="badges">
+      <span class="pill bell">종 알림 1건: c01 완료 · 운영자 확인 대기</span>
+      <span class="pill wake">예약 깨우기: 대기 1건 감시 중</span>
+    </div>
+  </header>
+  <div class="gate">
+    <strong>비밀 검사 기록:</strong> <code>FAKE-KEY-DEMO-0001</code> 포함 초안 차단 → 키 제거 뒤 깨끗한 커밋만 병합 완료
+  </div>
+  <main class="board"><section class="col"><h2>대기 <span class="cnt">1</span></h2><div class="card"><div class="cid">c04</div><div class="ctitle">예약 깨우기 주기 점검 (대기 카드 확인)</div><div class="cmeta">담당: 예약 깨우기 · 대기 중</div><div class="cdetail">정해진 시각마다 대기 칸을 확인해 다음 작업을 깨운다</div></div></section><section class="col"><h2>진행 <span class="cnt">1</span></h2><div class="card"><div class="cid">c03</div><div class="ctitle">요약표 초안 정리 (격리 폴더 실행)</div><div class="cmeta">브랜치: feat/c03-summary · 워커 B</div><div class="cdetail">자기 worktree 폴더에서만 수정 중 (main 보호)</div></div></section><section class="col"><h2>검토 필요 <span class="cnt">1</span></h2><div class="card"><div class="cid">c02</div><div class="ctitle">영수증 검사 규칙 추가</div><div class="cmeta">브랜치: feat/c02-receipt · 비밀 검사 통과</div><div class="cdetail">실행 증거(exit 0) 첨부됨 — 매니저 AI 검토 대기</div></div></section><section class="col"><h2>완료 <span class="cnt">2</span></h2><div class="card"><div class="cid">c01</div><div class="ctitle">업무판 종 알림 배지 추가</div><div class="cmeta">main 병합 (93a00bd) · 종 알림 전달됨</div><div class="cdetail">가짜 키(FAKE-KEY) 차단 확인 후 깨끗한 커밋만 병합</div></div><div class="card"><div class="cid">c00</div><div class="ctitle">연습 저장소 초기 뼈대 만들기</div><div class="cmeta">main 기준선 · 완료</div><div class="cdetail">기본 파일과 테스트 준비 완료</div></div></section></main>
+  <footer class="foot">
+    예시 화면(가상 데이터): 임시 폴더의 연습용 git 저장소에서 실행한 결과이며 실제 계정·서버·업무 기록이 아닙니다.
+  </footer>
+</body>
+</html>

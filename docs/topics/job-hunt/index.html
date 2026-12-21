@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 취업 준비 시스템 — AI로 같이 만들기</title>
+<meta name="description" content="공고 수집 → 경험 매칭·자소서 → 제출 → 면접 → 합격 비교 → 달력">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../" class="current">주제</a><a href="../../examples/">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>주제 1. AI 취업 준비 시스템 (job-hunt)</h1><p>공고 한 건과 지원자 경력 사실을 넣으면 <strong>수집 → 정리 → 제출 → 면접 → 합격 → 관리 달력</strong> 6단계 산출물이 한 번에 나오는 취업 준비 파이프라인입니다. AI에게 전부 맡기는 대신, 경험 사실과 글자 수는 코드가 검사하고 최종 제출은 사람이 직접 합니다.</p><section class="summary-sheet"><h2>프로젝트 요약표</h2><div class="table-wrap"><table class="summary-table"><tbody><tr><th scope="row">제목</th><td>AI 취업 준비 시스템</td></tr><tr><th scope="row">한 줄 개요</th><td>가상 지원자의 경력과 공개 공고를 넣으면 수집→정리→제출→면접→합격→달력 6단계 산출물이 한 번에 나옵니다.</td></tr><tr><th scope="row">설명</th><td>공고를 필수·우대 요건 표로 구조화하고, 경험 DB의 사실과 키워드로 매칭해 자소서·단문 답변·면접 질문을 만듭니다. 숫자는 지원자 사실에 있는 것만 쓰고 글자 수는 Python len()으로 검사하며, 제출 전 체크리스트와 오퍼 비교·캘린더(.ics)까지 코드로 남깁니다. 제출과 최종 판단은 사람이 합니다.</td></tr><tr><th scope="row">이런 분께</th><td>① 취업 준비 과정을 매번 손으로 반복하는 분 ② 자소서·면접·연봉 비교를 같은 구조로 정리하고 싶은 분 ③ 사실만 쓰는 글자 수 게이트를 직접 만들어 보고 싶은 분</td></tr><tr><th scope="row">결과물</th><td>요건 표(requirements.md), 매칭·자소서(match.md · jasoseol_ko.md), 단문 답변·체크리스트(form_answers.md · submission_checklist.md), 면접 키트(interview_prep.md), 오퍼 비교(offer_compare.md), 달력(schedule.ics · calendar.md)과 단계별 그림(steps/)</td></tr><tr><th scope="row">필요한 것</th><td>필수 — 노트북(Windows 또는 macOS)과 충전기 · 본인 경력 사실 목록과 공개 공고 1건(연습은 가상 지원자와 공개 공고로 진행) · 수업 중 AI 도구는 강의용 계정으로 진행합니다(별도 구독 없이 시작) · 필요한 도구 설치는 수업에서 같이 합니다 · 선택 — 수업 뒤 혼자 이어가려면 본인 AI 구독 하나 · 실제 지원할 채용 사이트 계정(최종 제출은 직접) · GitHub 계정(없으면 수업에서 같이 만듭니다)</td></tr><tr><th scope="row">예상 비용</th><td>수업 당일 추가 비용 0원(AI 도구는 강의용 계정으로 진행). 수업 뒤 혼자 이어가려면 AI 구독 월 $20 안팎.</td></tr><tr><th scope="row">난이도</th><td>초급 — 파이썬 파일 하나와 JSON 데이터만 읽을 줄 알면 되고, 모든 단계가 표준 라이브러리로 돌아갑니다.</td></tr><tr><th scope="row">3시간 범위</th><td>연습 예제로 6단계를 한 번 돌려 본 뒤, 구매자의 경력 사실과 공고 1건을 넣어 요건 표·자소서·면접 질문·달력 파일 한 세트를 만듭니다. 완성 기준: 글자 수 검사를 통과한 자소서·단문 3문항과 마감 일정이 들어간 <code>.ics</code> 파일이 내 컴퓨터에 남는다. 수업이 끝나기 전에 결과물을 구매자 본인의 git 저장소에 올리고, 강의용 계정은 로그아웃합니다.</td></tr><tr><th scope="row">그다음 단계</th><td>본인 AI 구독을 하나 만들고, 수업에서 올려 둔 git 저장소를 받아 그대로 이어서 만듭니다. 그 뒤 실제 공고 API와 경험 DB를 연결하고, AI 초안을 팩트 게이트로 검증하는 단계를 늘립니다.</td></tr><tr><th scope="row">배우는 개념</th><td>공고 구조화(JD), 경험 사실 매칭, 팩트 게이트, 글자 수 검증, RFC 5545 달력(.ics), 오퍼 가중치 비교</td></tr><tr><th scope="row">주의할 점</th><td>지원자 이름·회사·학교·수치는 모두 가상 연습 데이터입니다. 실제 지원서에는 본인 사실만 적고, 제출·로그인·면접·연봉 협상은 사람이 직접 합니다. 공고의 고객사·회사 이름을 다른 용도로 옮기지 말고, 비밀번호·API 키는 파일에 넣지 않습니다.</td></tr><tr><th scope="row">구성도·예시</th><td>아래 실제 시스템 구성도 그림, <code>sample/steps/</code> 6장(수집→달력), <code>sample/schedule.ics</code></td></tr></tbody></table></div></section><h2>실제 시스템 구성도</h2><div class="diagram"><pre class="mermaid">flowchart TB
+    collect["① 수집&lt;br&gt;공고 수집 · 공채 달력"] --&gt; jd["JD 구조화&lt;br&gt;필수/우대 요건 표 · 기업 이슈"]
+    jd --&gt; db["경험 DB + 팩트 게이트&lt;br&gt;지원자 사실만 통과"]
+    db --&gt; writer["② 작성 AI&lt;br&gt;경험 매칭 · 자소서 · 단문 답변"]
+    writer --&gt; apply["③ 지원 키트&lt;br&gt;이력서 · 체크리스트&lt;br&gt;(사람이 제출)"]
+    apply --&gt; interview["④ 면접 키트&lt;br&gt;예상 질문 5개 · 사실 연결 · 공백 경고"]
+    interview --&gt; offer["⑤ 합격 비교&lt;br&gt;2년 누적 보상 · 통근 · 가중 점수"]
+    offer --&gt; board["⑥ 관리 달력 / 업무판&lt;br&gt;마감 · 면접 · 결과 .ics"]</pre></div><div class="table-wrap"><table><thead><tr><th>블록</th><th>하는 일</th></tr></thead><tbody><tr><td>수집 (collectors)</td><td>공개 공고 API·공채 달력·경력 기록에서 공고와 지원자 자료를 모읍니다.</td></tr><tr><td>JD 구조화</td><td>공고 원문을 필수·우대 요건 표로 정리하고 회사·직무·마감 정보를 함께 남깁니다.</td></tr><tr><td>경험 DB + 팩트 게이트</td><td>지원자 경험을 사실 ID와 수치로 보관하고, 프로필에 없는 숫자·경력은 쓰지 못하게 막습니다.</td></tr><tr><td>작성 AI (writer)</td><td>요건과 경험 사실을 매칭해 STAR 근거와 자소서·단문 답변 초안을 만듭니다. 글자 수는 코드가 다시 셉니다.</td></tr><tr><td>지원 키트 (사람이 제출)</td><td>답변·파일명·첨부·수치·공백 정직성을 5항목 체크리스트로 검수하고, 최종 제출은 사람이 직접 합니다.</td></tr><tr><td>면접 키트</td><td>예상 질문 5개에 쓸 수 있는 사실 ID를 붙이고, 프로필에 없는 경험은 공백 경고로 표시합니다.</td></tr><tr><td>합격 비교</td><td>오퍼 2건의 2년 누적 보상·주간 통근 시간·가중 점수를 같은 표로 비교합니다.</td></tr><tr><td>관리 달력 / 업무판</td><td>마감·면접·결과 일정을 RFC 5545 <code>.ics</code>(VTIMEZONE Asia/Seoul, VALARM)로 내보내고 달력·업무판에 모읍니다.</td></tr></tbody></table></div><h2>만들어진 결과물</h2><p>가상 지원자 강도윤(경력 4년 11개월, 프로젝트 2개)과 공개 공고 1건으로 6단계를 모두 실행한 결과입니다.</p><p><img src="sample/steps/01-collect.png" alt="수집 단계 — 공고 요건 표" loading="lazy"></p><ul><li><a href="sample/requirements.md">sample/requirements.md</a> — 공고를 필수 7개·우대 10개 요건 표로 정리</li><li><a href="sample/match.md">sample/match.md</a> — 요건 17개 매칭: 충족 14 · 부분 1 · 공백 2</li><li><a href="sample/jasoseol_ko.md">sample/jasoseol_ko.md</a> — 고정 템플릿 한국어 자소서 491자 (Python <code>len()</code> 450~500 확인)</li><li><a href="sample/form_answers.md">sample/form_answers.md</a> — 폼 단문 3문항 188 / 285 / 147자 (180~200 / 270~300 / 130~150 확인)</li><li><a href="sample/submission_checklist.md">sample/submission_checklist.md</a> — 제출 전 검수 체크리스트 5항목</li><li><a href="sample/interview_prep.md">sample/interview_prep.md</a> — 예상 질문 5개·사실 연결·공백 경고</li><li><a href="sample/offer_compare.md">sample/offer_compare.md</a> — 오퍼 A/B 비교: 2년 누적 13,440만 vs 12,600만, 주간 통근 9.2h vs 3.5h, 가중 점수 3.75 vs 2.75</li><li><a href="sample/schedule.ics">sample/schedule.ics</a> — VTIMEZONE Asia/Seoul, VEVENT 3, VALARM 5, 줄 75바이트 이하, CRLF</li><li><a href="sample/calendar.md">sample/calendar.md</a> — 일정 요약표</li><li>단계별 그림: <code>sample/steps/</code> 6장 (01-collect.png ~ 06-calendar.png)</li></ul><h2>코드 (git)</h2><ul><li>작은 버전: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/job-hunt/run.py">run.py</a> — 표준 라이브러리만 사용(네트워크·계정·LLM 호출 없음). 입력 데이터는 <code>data/</code>의 가상 지원자·공개 공고·가상 오퍼·일정입니다.</li><li>테스트: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/tests/test_topic_job_hunt.py">../../tests/test_topic_job_hunt.py</a></li><li>실행(저장소 맨 위에서): <code>python3 topics/job-hunt/run.py</code></li></ul><pre><code class="language-bash">python3 topics/job-hunt/run.py
+python3 -m unittest tests.test_topic_job_hunt -v</code></pre><h2>홈페이지</h2><p>공개 홈페이지 없음 (개인 취업 준비 자료를 정리하는 도구입니다).</p><h2>꼭 알아야 할 개념</h2><ol><li><strong>공고 구조화(JD Parsing)</strong> — 자유 형식 공고를 필수·우대 요건 표와 회사·직무·마감 정보로 나누는 일. 비교와 글쓰기의 기준이 됩니다.</li><li><strong>경험 사실 매칭</strong> — 요건 문장과 경험 사실을 키워드·사실 ID로 이어 붙여 "어떤 요건을 무엇으로 증명하는지" 표로 남깁니다.</li><li><strong>팩트 게이트</strong> — 프로필에 없는 수치·경력·자격을 쓰지 않도록 코드가 검사하는 관문. 공백도 정직하게 표시합니다.</li><li><strong>글자 수 검증</strong> — 한국어 자소서·단문 답변을 Python <code>len()</code>으로 재어 목표 범위 안에 들어왔는지 확인합니다.</li><li><strong>RFC 5545 <code>.ics</code></strong> — <code>VTIMEZONE</code>·<code>VALARM</code>·75바이트 줄 접기·CRLF를 지켜야 다른 캘린더 앱에서 깨지지 않습니다.</li><li><strong>가중치 비교</strong> — 연봉·통근·성장성·위험에 가중치를 주어 두 오퍼를 같은 표에서 비교합니다.</li></ol><h2>주의할 점</h2><ul><li>지원자 이름·연락처·회사·학교·프로젝트 수치는 전부 수업 연습용 <strong>가상 데이터</strong>입니다. 실제 지원서에는 본인의 사실만 적으세요.</li><li>이 도구는 초안과 검사를 만들 뿐 <strong>제출·로그인·면접·연봉 협상은 사람이 직접</strong> 합니다.</li><li>공고에 적힌 고객사·회사 관련 내용을 다른 곳에 옮기지 말고, 비밀번호·API 키·계정 정보는 어떤 파일에도 넣지 마세요.</li></ul><section class="artifacts"><h2>샘플 파일 (sample/)</h2><p class="muted">작은 버전을 돌려 나온 결과물 사본입니다. 그림은 바로, 영상은 플레이어로, 문서·데이터는 링크와 짧은 미리보기로 봅니다.</p><div class="artifact-grid"><div class="artifact"><div class="body"><a href="sample/calendar.md">calendar.md</a> <span class="muted">780 B</span><pre class="snippet"># 6. 관리 달력 — 채용 일정
+
+- 형식: RFC 5545 `.ics` (CRLF, UTF-8 75바이트 이하 줄 접기, VTIMEZONE Asia/Seoul)
+- VEVENT 3개 · VALARM 5개 · 최대 줄 길이 74바이트
+
+| 일정 | 시작 (KST) | 종료 (KST) | 장소 | 알림 |
+| --- | --- | --- | --- | --- |
+| 서류 제출 마감 (폴라리스쓰리디) | 2026-12-28 23:59:00 | 2026-12-29 00:00:00 | — | -PT24H, -PT2H |
+| 1차 기술면접 (폴라리스쓰리디) | 2027-01-06 14:00:00 | 2027-01-06 15:00:00 | 서울 구로구 디지털로31길 62, 6층 | -PT24H, -PT2H |
+| 최종 결과 발표 예정 (폴라리스쓰리디) | 2027-01-13 10:00:00 | 2027-01-13 10:30:00 | — | -PT1H |
+
+마감·면접·결과 시각은 연습용 가상 일정입니다. 사람이 직접 캘린더에 가져갑니다.</pre></div></div><div class="artifact"><div class="body"><a href="sample/form_answers.md">form_answers.md</a> <span class="muted">1686 B</span><pre class="snippet"># 3. 제출 — 폼 단문 답변 3문항
+
+Python len() 기준으로 세 문항 모두 목표 글자 수 범위 안에 들어옵니다.
+
+## 질문 A. 지원 동기 — 188자 (기준 180~200자)
+
+&gt; 폴라리스쓰리디가 모델별로 나뉜 AMR 펌웨어를 공통 플랫폼으로 통합하는 시점이라는 점에 끌렸습니다. 저는 EV 인버터 펌웨어의 4개 차종 분기 코드를 공통 HAL·Config 구조로 통합해 신규 모델 포팅 기간을 6주에서 1.5주로 줄였습니다. 이 경험을 AMR 펌웨어 플랫폼화에 적용하고, 직접 만든 제품을 현장까지 책임지고 싶습니다.
+
+## 질문 B. 입사 후 3개월 내 기여 계획 — 285자 (기준 270~300자)
+
+&gt; 첫 달은 기존 개발자와 함께 모델별 코드를 공통 구조로 옮기며 제품과 시스템을 익히고, CppUTest Host 테스트와 코딩 표준을 따르겠습니다. 둘째 달에는 CANopen(CiA 402) 모터드라이버 추상화와 Bus-off 자동 복구 경험을 살려 통합 검증에 기여하겠습니다. 셋째 달에는 검사 지그·PC 입고검사 프로그램 개발 경험으로 펌웨어 버전·파라미터 검증 자동화를 넓히겠습니다. 엘리베이터 PIO 연동과 기능안전 실무는 경험이 없어 사내 SW Safety Specification부터 학습하겠습니다.
+
+…</pre></div></div><div class="artifact"><div class="body"><a href="sample/interview_prep.md">interview_prep.md</a> <span class="muted">5471 B</span><pre class="snippet"># 4. 면접 — 예상 질문 5개와 사실 연결
+
+
+
+## 공백 경고
+
+
+
+- [G-01] **기능안전 실무 경험 없음** — ISO 13849 / IEC 61508 인증 심사 실무 경험이 없습니다. 수치를 지어내지 말고 이어서 말할 근거만 연결합니다.
+
+- [G-02] **로봇·엘리베이터·PIO 현장 연동 경험 없음** — AMR/AGV, 엘리베이터 연동, 컨베이어·설비 PIO 현장 연동 경험이 없습니다. 수치를 지어내지 말고 이어서 말할 근거만 연결합니다.
+
+…</pre></div></div><div class="artifact"><div class="body"><a href="sample/jasoseol_ko.md">jasoseol_ko.md</a> <span class="muted">1219 B</span><pre class="snippet"># 2. 정리 — 한국어 자소서 초안
+
+- 글자 수: Python len() 기준 491자 (기준 450~500자, 범위 통과)
+- 수치 출처: 지원자 경험 사실(가상 프로필)
+
+---
+
+EV 경량 상용차 인버터·모터 제어 펌웨어 공통 플랫폼화 경험이 귀사의 펌웨어 플랫폼화 과제와 가장 맞닿아 있습니다. 4개 차종별로 복제·분기 관리되던 STM32G474 펌웨어를 공통 HAL·드라이버 추상화와 Config 기반 구조로 통합해 신규 모델 포팅 기간을 6주에서 1.5주로 75% 줄이고, 차종별 코드 중복률을 42%에서 11%로 낮췄습니다. CANopen(CiA 402) 모터 드라이버 인터페이스를 추상화했고, 오실로스코프·로직 분석기로 버스 오류를 재현해 Bus-off 복구 지연을 180ms에서 22ms로 단축했습니다. CAN/UDS 부트로더와 이중 뱅크 OTA 롤백 장치로 현장 업데이트 실패율을 3.2%에서 0.2%로 개선했습니다. 이전 직장에서는 EOL 검사 지그와 Python 검사 프로그램, CppUTest 단위 테스트 68건과 GitLab CI 회귀 테스트를 구축했습니다. 계측 장비로 현장 문제를 끝까지 추적하는 습관으로 담당 제품을 책임지겠습니다.</pre></div></div><div class="artifact"><div class="body"><a href="sample/match.md">match.md</a> <span class="muted">3225 B</span><pre class="snippet"># 2. 정리 — 경험 사실과 요건 매칭
+
+요건 17개 중 충족 14 · 부분 1 · 공백 2
+
+| 구분 | 요건 | 상태 | 연결된 사실 | 공백 경고 |
+| --- | --- | --- | --- | --- |
+| 필수 | 임베디드 펌웨어 개발 경력 2년 이상 | 충족 | F-07 임베디드 경력과 핵심 스택, F-02 모터 제어와 CANopen Bus-off 복구 | — |
+| 필수 | C 언어로 MCU 펌웨어를 설계·구현하고 실제 보드에서 디버깅한 경험 | 충족 | F-07 임베디드 경력과 핵심 스택, F-02 모터 제어와 CANopen Bus-off 복구 | — |
+| 필수 | UART, SPI, I2C, CAN 등 주변장치 및 통신 인터페이스 개발 경험 | 충족 | F-04 EOL 자동 검사 지그와 PC 검사 프로그램, F-02 모터 제어와 CANopen Bus-off 복구 | — |
+| 필수 | 회로도와 데이터시트를 읽고 오실로스코프, 로직 분석기 등으로 문제를 추적할 수 있는 분 | 충족 | F-02 모터 제어와 CANopen Bus-off 복구 | — |
+| 필수 | Git 기반 협업(브랜치, 코드 리뷰) 경험 | 충족 | F-05 CppUTest 단위 테스트와 GitLab CI, F-07 임베디드 경력과 핵심 스택 | — |
+| 필수 | 다른 사람이 작성한 코드를 분석해 구조를 개선해 본 경험 | 충족 | F-01 EV 인버터 펌웨어 공통 플랫폼화 | — |
+…</pre></div></div><div class="artifact"><div class="body"><a href="sample/offer_compare.md">offer_compare.md</a> <span class="muted">1129 B</span><pre class="snippet"># 5. 합격 — 오퍼 2건 비교 (가상 조건)
+
+- 단위: 만원 (연봉·보상), 시간 (주간 통근)
+- 가정: 성과급 지급률 50%, 2년차 인상률 0%, 연 48주 근무
+
+| 항목 | 오퍼 A | 오퍼 B |
+| --- | --- | --- |
+| 1년차 확정 보상 | 6,400 | 6,600 |
+| 1년차 기대 보상 | 6,720 | 6,600 |
+| 2년차 기대 보상 | 6,720 | 6,000 |
+| 2년 누적 기대 보상 | 13,440 | 12,600 |
+| 주간 통근 시간 | 9.2시간 | 3.5시간 |
+…</pre></div></div><div class="artifact"><div class="body"><a href="sample/requirements.md">requirements.md</a> <span class="muted">1802 B</span><pre class="snippet"># 1. 수집 — 공고 요건 구조화
+
+- 회사: 폴라리스쓰리디 (Polaris3D)
+- 직무: 임베디드 펌웨어 엔지니어
+- 근무지: 서울 구로구 디지털로31길 62, 6층
+- 공개 공고: https://www.wanted.co.kr/wd/403394
+- 정리한 요건: 필수 7개 · 우대 10개
+
+| 구분 | 요건 |
+| --- | --- |
+| 필수 | 임베디드 펌웨어 개발 경력 2년 이상 |
+| 필수 | C 언어로 MCU 펌웨어를 설계·구현하고 실제 보드에서 디버깅한 경험 |
+…</pre></div></div><div class="artifact"><div class="body"><a href="sample/schedule.ics">schedule.ics</a> <span class="muted">1945 B</span></div></div><div class="artifact"><div class="body"><a href="sample/submission_checklist.md">submission_checklist.md</a> <span class="muted">1200 B</span><pre class="snippet"># 3. 제출 — 제출 전 검수 체크리스트 5항목
+
+| # | 항목 | 확인할 내용 |
+| --- | --- | --- |
+| 1 | 첨부 형식·용량 | 이력서와 포트폴리오는 글꼴을 포함한 PDF로 내보내고, 업로드 화면의 용량 제한을 직접 확인합니다. |
+| 2 | 파일명 규칙 | 강도윤_임베디드펌웨어엔지니어_이력서_20261218.pdf처럼 이름_포지션_문서종류_날짜 형식으로 통일하고 final·최종 같은 꼬리표를 뺍니다. |
+| 3 | 수치 일치 검증 | 폼 답변·이력서·포트폴리오의 모든 수치를 지원자 사실과 한 줄씩 대조하고, 경력은 4년 11개월(2021.12~2026.11)로 적습니다. |
+| 4 | 경험 공백·표현 정직성 | ISO 13849·IEC 61508 기능안전 심사나 엘리베이터·컨베이어 PIO 현장 연동 경험을 암시하는 문구가 없어야 합니다. |
+| 5 | 연락처·개인정보·동의 | 이메일과 휴대전화 번호가 모든 문서에서 같고, 주민번호·상세 주소는 넣지 않으며, 제출 전 미리보기로 첨부파일 열림을 확인합니다. |
+
+사람이 직접 확인하고 최종 제출합니다. 이 작은 버전은 자동 제출하지 않습니다.</pre></div></div></div></section><nav class="pager"><a href="../">← 주제 목록</a><a href="../news-shorts/">매일 뉴스 쇼츠 파이프라인 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회사와 모델 한눈에 — AI로 같이 만들기</title>
+<meta name="description" content="미국 빅테크와 Meta · 중국 · 오픈웨이트 진영의 스펙트럼.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../">AI로 같이 만들기</a><nav><a href="../">홈</a><a href="./" class="current">개념</a><a href="../build-types.html">무엇을 만들고 싶은가</a><a href="../topics/">주제</a><a href="../examples/">예제</a><a href="../slides/">슬라이드</a><a href="../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>회사와 모델 한눈에 — 강한 곳과 싼 곳</h1><div class="diagram"><pre class="mermaid">flowchart TB
+    money["AI 회사와 모델"] --&gt; us["미국 빅테크&lt;br&gt;OpenAI · Anthropic · Google · xAI"]
+    money --&gt; ow["Meta · 중국·오픈웨이트&lt;br&gt;DeepSeek · Qwen · Kimi · Z.ai(GLM)"]
+    us --&gt; spectrum["회사마다 최강/중간/초저가 스펙트럼"]
+    ow --&gt; price["저가·무료 등급이 강점"]</pre></div><p>각 회사에는 <strong>최강 모델 · 중간 모델 · 초저가 모델</strong>의 스펙트럼이 있습니다. 아래 값은 전부 <strong>2026-12-08~10</strong>에 각 회사 공식 페이지에서 직접 확인한 것이고, 가격은 <strong>백만 토큰당 달러(입력 / 출력)</strong> 입니다. 가격은 자주 바뀌니 쓰기 전에 다시 확인하세요.</p><h2>미국 빅테크</h2><div class="table-wrap"><table><thead><tr><th>회사</th><th>주력 모델</th><th>API 가격 (입력 / 출력)</th><th>한 줄 특징</th></tr></thead><tbody><tr><td>OpenAI</td><td>GPT-6.2 <code>Astra</code>·<code>Sol</code>, GPT-6 <code>Luna</code></td><td>Astra 8/40 · Sol 2/10 · Luna 0.10/0.50</td><td>텍스트·이미지·음성·실시간까지 라인업이 가장 넓음</td></tr><tr><td>Anthropic</td><td>Claude <code>Fable 5.2</code>·<code>Opus 5.5</code>·<code>Sonnet 5.5</code>·<code>Haiku 5.5</code></td><td>Fable 8/40 · Opus 4/20 · Sonnet 2/10 · Haiku 0.10/0.50</td><td>코딩·에이전트 생태계(Claude Code) 중심, 캐시·배치 절약</td></tr><tr><td>Google</td><td>Gemini 4 <code>Carbon</code>·<code>Neon</code>·<code>Hydrogen</code>, 3.8 Flash</td><td>Carbon 4/20 · Neon 3/15 · Hydrogen 1.50/7.50 · Flash 0.75/3.75</td><td>무료 티어, 검색 연동, 1M 토큰 컨텍스트</td></tr><tr><td>xAI</td><td>Grok 4.7 · Grok 4.3</td><td>4.7 2/6 (500k 창) · 4.3 1.25/2.50 (1M 창)</td><td>X(구 트위터) 구독과 묶임, 이미지·영상·음성 API</td></tr></tbody></table></div><p>용법 지침의 예: "Haiku=단순 작업, Sonnet=대부분의 운영, Opus=가장 복잡한 추론"(Anthropic).</p><h2>Meta와 중국·오픈웨이트 진영</h2><div class="table-wrap"><table><thead><tr><th>회사</th><th>주력 모델</th><th>API 가격 (입력 / 출력)</th><th>한 줄 특징</th></tr></thead><tbody><tr><td>Meta</td><td>Muse 시리즈 — <code>Spark Open</code>(오픈웨이트) · <code>Glimmer</code>(로컬용)</td><td>— (가중치 공개, 자체 서버 운영)</td><td>"미국 최강 오픈웨이트" 자칭(Spark Open, 816B·1M 창)</td></tr><tr><td>DeepSeek</td><td>DeepSeek V4 <code>Flash</code>·<code>Pro</code></td><td>Flash 0.15/0.60 · Pro 0.66/1.98 (한가한 시간대 기준, 붐비면 2배)</td><td>최저가권 + 한가한 시간대 할인, 1M 컨텍스트</td></tr><tr><td>Alibaba Qwen</td><td><code>qwen4-max</code>·<code>qwen3.7-plus</code>·<code>qwen3.8-flash</code></td><td>max 1.5/4.5 · plus 0.4/1.6 · flash 0.15/0.47</td><td>폭넓은 라인업, 타사 모델도 함께 판매</td></tr><tr><td>Moonshot Kimi</td><td><code>kimi-k3</code>·<code>kimi-k3.1-pro</code></td><td>k3 3/15 · k3.1-pro 2/10 (배치=표준가 60%)</td><td>K3 전 모델 1M(1,048,576) 토큰 컨텍스트</td></tr><tr><td>Z.ai (GLM)</td><td><code>GLM-5.4</code>·<code>GLM-5.3-Flash</code>·<code>GLM-4.7-Flash</code></td><td>5.4 1.4/4.4 · Flash 0.15/0.50 · <strong>4.7-Flash = 무료</strong></td><td>무료 등급 + 초저가 Flash, 에이전트용 코딩 플랜</td></tr></tbody></table></div><p><strong>오픈웨이트(open-weight)</strong> 는 모델 파일(가중치)을 공개해, 내려받아 내 서버에서 직접 실행할 수 있는 방식입니다.</p><p>"—"는 API 가격을 매기지 않는 항목(Meta는 가중치 공개·자체 서버 운영)입니다. 출처: sources #16–30 · 2026-12-08~10 열람. <a href="../sources/">전체 출처 목록</a></p><nav class="pager"><a href="calling-models.html">← 모델 부르는 법</a><a href="saving-cost.html">싸게 쓰는 법 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

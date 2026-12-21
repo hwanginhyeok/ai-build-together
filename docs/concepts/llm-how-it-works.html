@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM은 어떻게 작동하나 — AI로 같이 만들기</title>
+<meta name="description" content="토큰 · 다음 토큰 맞추기 · 컨텍스트 · 학습과 추론 · 환각 · 도구 호출">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../">AI로 같이 만들기</a><nav><a href="../">홈</a><a href="./" class="current">개념</a><a href="../build-types.html">무엇을 만들고 싶은가</a><a href="../topics/">주제</a><a href="../examples/">예제</a><a href="../slides/">슬라이드</a><a href="../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>LLM은 어떻게 작동하나 — 다음 토큰 맞추기</h1><div class="diagram"><pre class="mermaid">flowchart TB
+    input["입력&lt;br&gt;'서울은 대한민국의'"] --&gt; model["모델&lt;br&gt;다음 토큰 후보마다 점수 계산"]
+    model --&gt; pick["후보 선택&lt;br&gt;수도 92% · 특별시 4% · 중심지 2% …"]
+    pick --&gt; append["뽑은 토큰을 입력 끝에 덧붙임"]
+    append --&gt; model</pre></div><p>LLM(대규모 언어 모델)의 동작은 하나로 요약됩니다. <strong>앞 글을 보고 다음 토큰 하나를 맞춘다.</strong> 맞춘 토큰을 입력 끝에 붙이고, 다시 다음 토큰을 맞춥니다. 이 반복을 <strong>자기회귀(autoregressive) 생성</strong>이라고 합니다.</p><h2>토큰 — 모델이 실제로 보는 것</h2><ul><li>모델은 글자 원문이 아니라 <strong>토큰 번호</strong>를 봅니다. 토큰은 "짧은 단어·단어 조각 크기의 텍스트 덩어리"입니다.</li><li><strong>가격도, 길이 제한도 전부 토큰 단위</strong>입니다. "백만 토큰 = $8" 같은 식으로 셉니다.</li><li>같은 문장도 <strong>언어·모델에 따라 토큰 수가 다릅니다.</strong> 한국어 문장은 잘게 쪼개지는 편입니다(경향 설명).</li></ul><h2>컨텍스트 윈도우 — 모델이 볼 수 있는 범위</h2><ul><li>모델은 <strong>창 안의 텍스트만 근거로</strong> 다음 토큰을 맞춥니다. 창 밖은 없는 것과 마찬가지입니다.</li><li>요즘 모델은 <strong>100만(1M) 토큰급 창</strong>을 갖기도 합니다 — Claude 5.x(Fable 5.2·Opus 5.5·Sonnet 5.5·Haiku 5.5) · Gemini 4 · Kimi K3 등.</li><li>팁: 중요한 사실은 창 안에 유지합니다. 대화가 길어질수록 핵심을 요약해 앞쪽에 다시 넣어 줍니다.</li></ul><h2>학습과 추론</h2><ul><li><strong>학습(Training)</strong> 은 대규모 텍스트로 "다음 토큰 맞추기"를 수없이 반복하고 지시 따르기를 튜닝하는 과정입니다. 비싸고 큰 회사가 한 번 합니다.</li><li><strong>추론(Inference)</strong> 은 완성된 모델 파일(가중치)을 써서 답을 만드는 과정입니다. 우리가 쓸 때마다 일어나고, 학습보다 훨씬 쌉니다.</li><li>지식은 <strong>가중치(파일)에 고정</strong>됩니다. 그래서 모델이 최신 뉴스를 모를 수 있습니다.</li></ul><h2>왜 틀리는가 — 환각</h2><p>모델은 "진짜 답"을 고르는 것이 아니라 <strong>가장 그럴듯한 다음 토큰</strong>을 고릅니다. 그럴듯함이 진실과 다르면, 자신 있게 틀립니다. 이것이 환각(할루시네이션)입니다. 거짓말이 아니라 구조 문제입니다.</p><p>예방은 세 가지입니다.</p><ul><li><strong>출처 문서를 함께 준다</strong> — 내 자료와 모델을 같이 씁니다.</li><li><strong>"모르면 모른다고" 확인 질문</strong>을 넣습니다.</li><li><strong>숫자·법률·의학·돈은 사람이 최종 검증</strong>합니다.</li></ul><h2>도구 호출 — 에이전트의 심장</h2><p>모델은 직접 실행하지 못합니다. 대신 "이 함수를 쓰고 싶다"고 구조화해 요청하고(tool_use), <strong>우리 코드가 실제로 실행</strong>한 뒤 결과(tool_result)를 돌려줍니다. 모델이 결과를 읽고 또 도구가 필요하면 반복하고, 아니면 답합니다. 이 루프를 도는 프로그램을 <strong>에이전트</strong>라고 부릅니다. 파일 고치기, 웹 검색, 주문 조회가 전부 이 한 가지 패턴의 응용입니다.</p><p>출처: sources #3–10 · 2026-12-08~10 열람. <a href="../sources/">전체 출처 목록</a></p><nav class="pager"><a href="ai-five-layers.html">← AI 산업의 다섯 층</a><a href="calling-models.html">모델 부르는 법 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>

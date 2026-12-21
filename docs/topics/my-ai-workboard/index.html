@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 AI 업무판 — AI로 같이 만들기</title>
+<meta name="description" content="자산·모델·업무 카드·워커를 한 화면에">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../../">AI로 같이 만들기</a><nav><a href="../../">홈</a><a href="../../concepts/">개념</a><a href="../../build-types.html">무엇을 만들고 싶은가</a><a href="../" class="current">주제</a><a href="../../examples/">예제</a><a href="../../slides/">슬라이드</a><a href="../../sources/">출처</a></nav></div></header>
+<main class="wrap"><h1>나만의 AI 업무판 구축하기 (my-ai-workboard)</h1><p>내가 가진 컴퓨터·구독·남은 사용량을 한눈에 모아 보고, 해야 할 일을 작은 업무 카드로 쪼개 AI 워커에게 남은 할당량만큼 나눠 준 뒤, 무엇이 진행 중이고 무엇이 나를 기다리는지 한 화면(업무판)으로 보는 구조입니다. 수업의 다른 주제들(자산·모델·업무·워커)이 모이면 최종적으로 이 모양이 됩니다 — "여기까지 갈 수 있다" 예시입니다.</p><section class="summary-sheet"><h2>프로젝트 요약표</h2><div class="table-wrap"><table class="summary-table"><tbody><tr><th scope="row">제목</th><td>나만의 AI 업무판</td></tr><tr><th scope="row">한 줄 개요</th><td>내 자산·모델·업무 카드를 넣으면 AI 워커 배정과 진행 상태를 한 화면 업무판으로 보여 줍니다.</td></tr><tr><th scope="row">설명</th><td>내 컴퓨터·구독·남은 사용량을 목록으로 모으고(비밀값 제외), 쓸 수 있는 모델·플랜·남은 할당량을 표로 유지합니다. 해야 할 일을 비용·위험도가 적힌 작은 업무 카드로 쪼개 남은 할당량이 큰 워커부터 격리 폴더에서 실행하게 하고, 실행 증거가 없으면 반려합니다. 대기·진행·검토 필요·완료 네 칸으로 지금 상태를 한눈에 보는 업무판 HTML 한 장을 만듭니다.</td></tr><tr><th scope="row">이런 분께</th><td>① 여러 AI 구독과 장비를 쓰며 전체 상태를 한 화면에서 보고 싶은 분 ② 해야 할 일을 카드로 쪼개 AI 워커에게 맡기는 흐름을 만들고 싶은 분 ③ 앞 주제들을 하나로 모은 종합 예제를 보고 싶은 분</td></tr><tr><th scope="row">결과물</th><td>네 칸(대기 1·진행 1·검토 필요 1·완료 2)이 채워진 업무판 HTML(board.html), 업무판 화면(result.png)</td></tr><tr><th scope="row">필요한 것</th><td>필수 — 노트북(Windows 또는 macOS)과 충전기 · 내가 쓰는 장비·AI 구독 목록과 남은 사용량, 하고 싶은 일 목록(비밀값 제외) · 수업 중 AI 도구는 강의용 계정으로 진행합니다(별도 구독 없이 시작) · 필요한 도구 설치는 수업에서 같이 합니다 · 선택 — 수업 뒤 혼자 이어가려면 본인 AI 구독 하나 · 실제 모델·워커를 연결할 때 쓰는 각 모델 API 키 · GitHub 계정(없으면 수업에서 같이 만듭니다)</td></tr><tr><th scope="row">예상 비용</th><td>수업 당일 추가 비용 0원(AI 도구는 강의용 계정으로 진행). 수업 뒤 혼자 이어가려면 AI 구독 월 $20 안팎.</td></tr><tr><th scope="row">난이도</th><td>중급 — 앞 주제(agent-team)의 배정 규칙을 가져다 쓰므로 역할·할당량 개념이 필요합니다.</td></tr><tr><th scope="row">3시간 범위</th><td>연습 예제로 흐름을 본 뒤, 구매자의 장비·구독·일 목록으로 네 칸이 모두 채워진 나만의 업무판 HTML 한 장을 완성합니다. 완성 기준: 대기·진행·검토 필요·완료 칸에 카드가 들어간 업무판 파일이 내 컴퓨터에 남는다. 수업이 끝나기 전에 결과물을 구매자 본인의 git 저장소에 올리고, 강의용 계정은 로그아웃합니다.</td></tr><tr><th scope="row">그다음 단계</th><td>본인 AI 구독을 하나 만들고, 수업에서 올려 둔 git 저장소를 받아 그대로 이어서 만듭니다. 그 뒤 실제 모델·워커를 연결해 남은 할당량을 자동으로 갱신하고, 업무 카드 상태를 DB에 저장해 다시 열어도 유지합니다.</td></tr><tr><th scope="row">배우는 개념</th><td>가용 자산, 할당량 라우팅, 업무 카드(상태 칸), 검토·승인 게이트, 셀프 업무판</td></tr><tr><th scope="row">주의할 점</th><td>자산·구독·계정 목록에 비밀값(키·비밀번호)을 넣지 않고 "무엇이 있는가"까지만 적습니다. 업무판 숫자는 남은 할당량 표시일 뿐 자동 실행 허용 범위는 서비스 약관을 먼저 확인합니다. 데이터는 전부 가상 값이므로 실제 계정·크레딧·업무 기록을 올리지 않습니다.</td></tr><tr><th scope="row">구성도·예시</th><td>아래 구성도, <code>sample/board.html</code>(업무판), <code>sample/result.png</code></td></tr></tbody></table></div></section><h2>실제 시스템 구성도</h2><div class="diagram"><pre class="mermaid">flowchart TB
+    a["가용 자산 수집&lt;br&gt;장비·구독·계정·크레딧"] --&gt; m["모델 목록&lt;br&gt;어떤 모델·플랜·남은 할당량"]
+    m --&gt; t["업무 카드 정리&lt;br&gt;단계·상태·담당"]
+    t --&gt; w["워커 AI 배정·실행&lt;br&gt;격리 폴더 · 남은 할당량 순"]
+    w --&gt; r["검토·승인&lt;br&gt;증거 없으면 반려"]
+    r --&gt; b["업무판 화면&lt;br&gt;나를 기다리는 것 한눈에"]
+    b --&gt;|"새 업무 카드"| t</pre></div><div class="table-wrap"><table><thead><tr><th>블록</th><th>하는 일</th></tr></thead><tbody><tr><td>가용 자산 수집</td><td>내 장비·구독·크레딧을 목록으로 모아 둔다 (비밀값은 제외하고 "무엇이 있는가"만)</td></tr><tr><td>모델 목록</td><td>쓸 수 있는 모델·플랜과 남은 할당량·초기화 시점을 표로 유지한다</td></tr><tr><td>업무 카드 정리</td><td>해야 할 일을 비용(크기)·위험도가 적힌 작은 카드로 쪼갠다</td></tr><tr><td>워커 AI 배정·실행</td><td>남은 할당량이 큰 워커부터 일을 나눠 주고, 격리된 폴더에서 실행하게 한다</td></tr><tr><td>검토·승인</td><td>실행 증거를 확인하고, 없으면 반려한다 — 통과분만 다음 칸으로</td></tr><tr><td>업무판 화면</td><td>대기 · 진행 · 검토 필요 · 완료 네 칸으로 지금 상태를 한눈에 보여준다</td></tr></tbody></table></div><h2>만들어진 결과물</h2><p>가상 자산·모델·업무 카드(장비 2대, 워커 3명, 업무 5장)로 돌린 결과 — 네 칸이 모두 채워진 업무판 HTML 한 장이 나옵니다: 대기 1 · 진행 1 · 검토 필요 1 · 완료 2.</p><p><img src="sample/result.png" alt="나만의 AI 업무판 작은 버전 결과물" loading="lazy"></p><ul><li><a href="sample/board.html">sample/board.html</a> — 만들어진 업무판 (브라우저로 열면 그대로 보입니다)</li><li>입력 데이터: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/my-ai-workboard/data/assets.json">data/assets.json</a> · <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/my-ai-workboard/data/models.json">data/models.json</a> · <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/my-ai-workboard/data/tasks.json">data/tasks.json</a> — 전부 지어낸 값</li></ul><h2>코드 (git)</h2><ul><li>작은 버전: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/topics/my-ai-workboard/run.py">run.py</a> — 배정 규칙은 agent-team 주제의 <code>assign()</code>을 그대로 가져다 씁니다(같은 코드를 두 번 쓰지 않음)</li><li>테스트: <a href="https://github.com/hwanginhyeok/ai-build-together/blob/main/tests/test_topic_my_ai_workboard.py">../../tests/test_topic_my_ai_workboard.py</a></li><li>실행(저장소 맨 위에서): <code>python3 topics/my-ai-workboard/run.py</code></li></ul><h2>홈페이지</h2><p>공개 홈페이지 없음 (연습용으로 만드는 나만의 화면입니다).</p><h2>꼭 알아야 할 개념</h2><ol><li><strong>가용 자산</strong> — 내가 쓸 수 있는 장비·구독·크레딧의 목록. 무엇이든 만들기 전에 "나는 무엇을 가졌나"부터 봅니다.</li><li><strong>할당량 라우팅</strong> — 모델마다 남은 사용량이 다르므로, 큰 일은 남은 양이 큰 워커에게 먼저 줍니다.</li><li><strong>업무 카드(상태 칸)</strong> — 일을 "대기 · 진행 · 검토 필요 · 완료" 카드로 옮겨 담으면 진행 상황이 보입니다.</li><li><strong>검토·승인 게이트</strong> — 워커가 끝냈다는 말만 믿지 않고 증거를 확인한 뒤 완료 칸으로 옮깁니다.</li><li><strong>셀프 업무판</strong> — 내 상태를 알려 주는 화면을 내가 가진 도구로 직접 만들어 쓴다.</li></ol><h2>주의할 점</h2><ul><li>자산·구독·계정 목록에는 비밀값(키·비밀번호)을 절대 넣지 마세요 — "무엇이 있는가"까지만 적습니다.</li><li>업무판의 숫자는 남은 할당량의 표시일 뿐, 서비스 약관상 자동 실행 허용 범위를 먼저 확인해야 합니다.</li><li>이 주제의 데이터는 전부 지어낸 가상 값입니다 — 실제 계정·크레딧·업무 기록을 올리지 마세요.</li></ul><section class="artifacts"><h2>샘플 파일 (sample/)</h2><p class="muted">작은 버전을 돌려 나온 결과물 사본입니다. 그림은 바로, 영상은 플레이어로, 문서·데이터는 링크와 짧은 미리보기로 봅니다.</p><div class="artifact-grid"><div class="artifact"><iframe src="sample/board.html" title="board.html" loading="lazy"></iframe><div class="body"><a href="sample/board.html">board.html</a> <span class="muted">3756 B</span></div></div><div class="artifact"><img src="sample/result.png" alt="result.png" loading="lazy"><div class="body"><a href="sample/result.png">result.png</a> <span class="muted">173860 B</span></div></div></div></section><nav class="pager"><a href="../receipt-review/">← 영수증 리뷰 초안</a><a href="../my-toolbox/">내 도구 상자: git·프로젝트·업무판 →</a></nav><footer class="foot"><p class="creator">만든 사람 — <a href="https://hwanginhyeok.github.io/portfolio/">포트폴리오</a><a href="https://www.youtube.com/@BE_ANALOGUE">YouTube</a><a href="https://www.instagram.com/hwang.inhyeok/">Instagram</a></p><p>강의자료·예제·출처는 공개 저장소에 있습니다: <a href="https://github.com/hwanginhyeok/ai-build-together">https://github.com/hwanginhyeok/ai-build-together</a></p><p>거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</p></footer></main>
+
+<script src="../../assets/mermaid.min.js"></script>
+<script>
+(function () {
+  function render() {
+    if (!window.mermaid) { return; }
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'
+    });
+    mermaid.run({ querySelector: ".mermaid" }).catch(function () {});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>
