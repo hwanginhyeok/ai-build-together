@@ -1,0 +1,60 @@
+{
+  "query": "데모 블로그 자동화",
+  "top_n": 3,
+  "result_count": 5,
+  "results": [
+    {
+      "rank": 1,
+      "url": "https://blog.naver.com/demo-blog/88"
+    },
+    {
+      "rank": 2,
+      "url": "https://blog.naver.com/demo-blog/92"
+    },
+    {
+      "rank": 3,
+      "url": "https://blog.naver.com/demo-blog/101"
+    },
+    {
+      "rank": 4,
+      "url": "https://blog.naver.com/other-demo/55"
+    },
+    {
+      "rank": 5,
+      "url": "https://blog.naver.com/other-demo/77"
+    }
+  ],
+  "target_url": "https://blog.naver.com/demo-blog/101",
+  "rank": 3,
+  "warning": null,
+  "missing_demo": {
+    "query": "데모 블로그 자동화",
+    "top_n": 3,
+    "result_count": 5,
+    "results": [
+      {
+        "rank": 1,
+        "url": "https://blog.naver.com/demo-blog/88"
+      },
+      {
+        "rank": 2,
+        "url": "https://blog.naver.com/demo-blog/92"
+      },
+      {
+        "rank": 3,
+        "url": "https://blog.naver.com/demo-blog/101"
+      },
+      {
+        "rank": 4,
+        "url": "https://blog.naver.com/other-demo/55"
+      },
+      {
+        "rank": 5,
+        "url": "https://blog.naver.com/other-demo/77"
+      }
+    ],
+    "target_url": "https://blog.naver.com/demo-blog/999",
+    "rank": null,
+    "warning": "exposure_missing"
+  }
+}

@@ -726,6 +726,92 @@ def build_my_toolbox():
     ), steps / "06-wakeup.png")
 
 
+def build_naver_blog_automation():
+    """Render topics/naver-blog-automation sample outputs and 5 step images from the real run."""
+    mod = load_module("nba_run", ROOT / "topics" / "naver-blog-automation" / "run.py")
+    sample_dir = ROOT / "topics" / "naver-blog-automation" / "sample"
+    steps = sample_dir / "steps"
+    steps.mkdir(parents=True, exist_ok=True)
+    res = mod.run_demo(out_dir=sample_dir)
+    persona, gate = res["persona"], res["gate"]
+    exposure, growth = res["exposure"], res["growth"]
+    endings = persona["endings"]
+
+    # 1. Persona stats from 2 demo samples
+    render_html_to_png(card_doc(
+        '<div class="box-a"><b>① 페르소나 추출</b> — 샘플 %d편 → <span class="mono">persona.json</span></div>'
+        '<table><tr><th>항목</th><th>값</th></tr>'
+        '<tr><td>문장 수</td><td><b>%d</b>개</td></tr>'
+        '<tr><td>평균 문장 길이</td><td>%.1f자</td></tr>'
+        '<tr><td>어투 비율</td><td><span class="ok">해요체 %d</span> · 합니다체 %d · 기타 %d</td></tr>'
+        '<tr><td>이모지</td><td>%d개 (문장당 %.2f)</td></tr></table>'
+        % (persona["documents"], persona["sentences"], persona["avg_sentence_length"],
+           endings["해요체"], endings["합니다체"], endings["기타"],
+           persona["emoji_count"], persona["emoji_per_sentence"])
+    ), steps / "01-persona.png")
+
+    # 2. Comment gate: triage, spam skip, polite guard, digest, caps
+    rows = []
+    for entry in gate["results"]:
+        label = {"question": "질문", "praise": "칭찬", "spam": "스팸"}.get(entry["classification"], entry["classification"])
+        if entry["status"] == "posted":
+            state = "<span class='ok'>게시</span>"
+        elif entry["status"] == "skipped":
+            state = "<span class='bad'>건너뜀</span>"
+        else:
+            state = "<span class='warn'>차단</span>"
+        rows.append("<tr><td class='mono'>%s</td><td>%s</td><td>%s · %s</td></tr>" % (
+            esc(entry["comment_id"]), esc(label), state, esc(entry.get("reason") or "승인·상한 통과")))
+    question = next(r for r in gate["results"] if r["classification"] == "question")
+    rejected = question["candidates_rejected"][0]["reason"] if question["candidates_rejected"] else "-"
+    render_html_to_png(card_doc(
+        '<div class="box-a"><b>② 댓글 게이트</b> — 스팸 건너뜀 · 승인 답글만 1회 게시</div>'
+        '<table><tr><th>댓글</th><th>분류</th><th>결과</th></tr>%s</table>'
+        '<div class="sub">잘못된 digest → <b>digest_mismatch</b> · 반말 후보 → %s · 상한 %d/일(unknown 포함)</div>'
+        % ("".join(rows), esc(rejected), gate["settings"]["max_per_day"])
+    ), steps / "02-comment-gate.png")
+
+    # 3. Exposure rank from the search fixture
+    erows = "".join(
+        "<tr><td>%d</td><td class='mono%s'>%s</td></tr>" % (
+            item["rank"],
+            " ok" if item["url"] == exposure["target_url"] else "",
+            esc(item["url"]))
+        for item in exposure["results"]
+    )
+    render_html_to_png(card_doc(
+        '<div class="box-a"><b>③ 검색 노출 점검</b> — 검색어 「%s」</div>'
+        '<table><tr><th>순위</th><th>정규화 URL</th></tr>%s</table>'
+        '<div class="box-w">대상 글: <b>%s위</b> · 누락 데모 경고: <span class="mono">%s</span></div>'
+        % (esc(exposure["query"]), erows, exposure["rank"],
+           esc(exposure["missing_demo"]["warning"] or "없음"))
+    ), steps / "03-exposure.png")
+
+    # 4. Growth snapshot/report
+    total_rows = "".join(
+        "<tr><td>%s</td><td class='acc'>%d</td></tr>" % (label, growth["totals"][key])
+        for key, label in (("views", "조회"), ("likes", "공감"), ("comments", "댓글")))
+    top = growth["top_posts"][0]
+    render_html_to_png(card_doc(
+        '<div class="box-a"><b>④ 성장 리포트</b> — %s ~ %s</div>'
+        '<table><tr><th>지표</th><th>합계</th></tr>%s</table>'
+        '<div class="box-g">조회 1위: <span class="mono">%s</span> (%d회)</div>'
+        % (growth["period"]["from"], growth["period"]["to"], total_rows,
+           esc(top["url"]), top["views"])
+    ), steps / "04-growth.png")
+
+    # 5. Approval / publish boundary (mock)
+    digest_short = question["approval"]["digest"][:12]
+    render_html_to_png(card_doc(
+        '<div class="box-w"><b>⑤ 승인 경계:</b> digest = sha256(comment_id, post_url, text)</div>'
+        '<div class="box mono" style="font-size:12px">digest: %s…<br>오늘 계산 %d/%d (posted+unknown)</div>'
+        '<div class="box-g"><b>공개 키트:</b> 발행 기본 비공개 · 글당 1회 · 자동 재시도 없음</div>'
+        '<div class="sub">실제 네이버 화면은 미검증(모의 fixture 검증) — 예시 화면</div>'
+        % (esc(digest_short), gate["summary"]["counted_today_final"],
+           gate["settings"]["max_per_day"])
+    ), steps / "05-boundary.png")
+
+
 def build_job_hunt():
     """Render topics/job-hunt sample outputs and 6 step images from the real run."""
     mod = load_module("jh_run", ROOT / "topics" / "job-hunt" / "run.py")
@@ -841,6 +927,7 @@ def main():
         ("craft-stall-queue", build_craft_stall_queue),
         ("receipt-review", build_receipt_review),
         ("my-ai-workboard", build_my_ai_workboard),
+        ("naver-blog-automation", build_naver_blog_automation),
         ("my-toolbox", build_my_toolbox),
     ]
     for label, fn in builders:

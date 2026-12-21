@@ -462,7 +462,7 @@ def build_lecture(out_path=DEFAULT_OUT):
     notes_by_num, tips_html = _parse_notes(ROOT / "slides" / "notes.md")
     topic_map = {t["slug"]: (idx, t) for idx, t in enumerate(build_site.TOPICS)}
 
-    BASE_SLIDE_COUNT = 54
+    BASE_SLIDE_COUNT = 56
     slides = []
     deck_matches = list(SLIDE_RE.finditer(deck_html))
     if len(deck_matches) != BASE_SLIDE_COUNT:
@@ -553,7 +553,7 @@ def build_lecture(out_path=DEFAULT_OUT):
         ("5", "5부 · 회사와 모델 한눈에", sec_first.get("5 · 회사와 모델", 16)),
         ("6", "6부 · 싸게 쓰는 법", sec_first.get("6 · 싸게 쓰는 법", 18)),
         ("7", "7부 · 개념 → 오늘의 만들기", sec_first.get("7 · 오늘의 만들기", 21)),
-        ("8", "8부 · 주제 12선 지도", sec_first.get("8 · 주제 12선", 23)),
+        ("8", "8부 · 주제 13선 지도", sec_first.get("8 · 주제 13선", 23)),
         ("9", "9부 · 내 도구 상자", sec_first.get("9 · 내 도구 상자", 49)),
     ]
     concept_links = "".join(
@@ -592,7 +592,7 @@ def build_lecture(out_path=DEFAULT_OUT):
         '</div>'
         '</div>'
         '<div>'
-        '<div class="toc-sec-h">주제 12선 + 9부 도구 상자 (요약표)</div><div class="toc-list">%s</div>'
+        '<div class="toc-sec-h">주제 13선 + 9부 도구 상자 (요약표)</div><div class="toc-list">%s</div>'
         '</div>'
         '</div></div></div>'
         % (

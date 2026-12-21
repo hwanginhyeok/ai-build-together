@@ -1,0 +1,24 @@
+{
+  "documents": 2,
+  "sentences": 10,
+  "sentences_per_document": [
+    5,
+    5
+  ],
+  "avg_sentence_length": 19.0,
+  "endings": {
+    "해요체": 6,
+    "합니다체": 4,
+    "기타": 0
+  },
+  "endings_ratio": {
+    "해요체": 0.6,
+    "합니다체": 0.4,
+    "기타": 0.0
+  },
+  "emoji_count": 1,
+  "emoji_per_sentence": 0.1,
+  "identity_terms": [
+    "demo-blog"
+  ]
+}

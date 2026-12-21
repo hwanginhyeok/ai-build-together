@@ -9,7 +9,7 @@ AI 도구로 "내가 만들고 싶은 것 하나"를 같이 만들어 보는 1:1
 | --- | --- |
 | `lecture/ai-build-together-lecture.html` | **강의 때 여는 단일 파일** — 오프라인 동작(이미지·스타일·스크립트 포함), 전체 슬라이드 + 주제별 13칸 요약표 + 출처 부록 (`tools/build_lecture.py`로 생성) |
 | `slides/` | 위 단일 파일의 원천: 개념·주제 설명 슬라이드(`slides/index.html`) · 발표자 노트(`slides/notes.md`) · 원본 출처 이미지(`slides/img/original/`) |
-| `topics/` | 위 단일 파일의 원천: 수업 주제 12선 + 9부 내 도구 상자 — 실제 시스템 구성도 + 13칸 요약표 + 작은 버전(명령 한 줄로 실행) + 결과물 (`topics/README.md`부터) |
+| `topics/` | 위 단일 파일의 원천: 수업 주제 13선 + 9부 내 도구 상자 — 실제 시스템 구성도 + 13칸 요약표 + 작은 버전(명령 한 줄로 실행) + 결과물 (`topics/README.md`부터) |
 | `examples/` | 위 단일 파일의 원천: 유형별 기본 예제 (서비스 · 나만의 앱 · 자동화 · 쇼츠) (`examples/README.md`부터) |
 | `sources/` | 위 단일 파일의 원천: 슬라이드에 쓴 숫자·사실·플랫폼 약관의 출처 목록 (URL, 열람일) |
 | `tests/` | 각 예제·주제·정적 사이트·단일 강의 파일의 자동화된 테스트 |
@@ -36,7 +36,10 @@ python3 tools/build_site.py
 - 출처: `docs/assets/THIRD_PARTY.md`(Mermaid 버전·라이선스·체크섬).
 
 주제 폴더의 작은 버전은 유료 키·로그인 없이 표준 라이브러리만으로 돌아가고, 결과물은 각 폴더의
-`sample/`에 결과 사본으로 들어 있습니다. 거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.
+`sample/`에 결과 사본으로 들어 있습니다. 새 주제 **네이버 블로그 자동화**(`topics/naver-blog-automation/`)는
+공개 키트 [hwanginhyeok/naver-blog-automation](https://github.com/hwanginhyeok/naver-blog-automation) v0.2의
+핵심 게이트(페르소나·댓글 승인·노출·성장)를 오프라인으로 연습하는 작은 버전입니다.
+거래 주제는 소프트웨어 만들기 연습이며 투자 조언이 아닙니다.
 
 ## 만든 사람
 

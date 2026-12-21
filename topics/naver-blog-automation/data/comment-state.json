@@ -1,0 +1,39 @@
+{
+  "max_per_day": 3,
+  "min_interval_seconds": 300,
+  "now": "2026-12-21T12:00:00+09:00",
+  "attempts": [
+    {
+      "reply_id": "r-0900",
+      "post_url": "https://blog.naver.com/demo-blog/101",
+      "comment_id": "c-0900",
+      "text": "첫 댓글에 답글을 남겼어요.",
+      "status": "posted",
+      "finished_at": "2026-12-21T09:00:00+09:00"
+    },
+    {
+      "reply_id": "r-0910",
+      "post_url": "https://blog.naver.com/demo-blog/101",
+      "comment_id": "c-0910",
+      "text": "질문 주셔서 감사해요.",
+      "status": "unknown",
+      "started_at": "2026-12-21T09:10:00+09:00"
+    }
+  ],
+  "clock": {
+    "praise_interval_check": "2026-12-21T09:11:00+09:00",
+    "question_post": "2026-12-21T12:00:00+09:00",
+    "praise_cap_check": "2026-12-21T12:06:00+09:00"
+  },
+  "page_comments": [
+    {
+      "comment_id": "c-0900",
+      "text": "기존 댓글 하나입니다."
+    },
+    {
+      "comment_id": "c-0910",
+      "text": "기존 댓글 둘입니다."
+    }
+  ],
+  "new_comment_id": "c-1200"
+}

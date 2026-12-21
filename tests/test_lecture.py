@@ -77,7 +77,7 @@ class LectureBuildTests(unittest.TestCase):
         sources_md = (orig_dir / "SOURCES.md").read_text(encoding="utf-8")
         deck = (ROOT / "slides" / "index.html").read_text(encoding="utf-8")
         slides = list(build_lecture.SLIDE_RE.finditer(deck))
-        self.assertEqual(len(slides), 54)
+        self.assertEqual(len(slides), 56)
         self.assertNotIn("sources #", deck, "Slides must cite name/title/date/domain, not 'sources #'")
 
         img_files = sorted(p for p in orig_dir.iterdir() if p.is_file() and p.name != "SOURCES.md")

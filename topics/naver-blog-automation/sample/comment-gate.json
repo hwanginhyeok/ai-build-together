@@ -1,0 +1,127 @@
+{
+  "settings": {
+    "max_per_day": 3,
+    "min_interval_seconds": 300,
+    "polite_required": true,
+    "max_length": 220
+  },
+  "initial_attempts": [
+    {
+      "reply_id": "r-0900",
+      "post_url": "https://blog.naver.com/demo-blog/101",
+      "comment_id": "c-0900",
+      "text": "첫 댓글에 답글을 남겼어요.",
+      "status": "posted",
+      "finished_at": "2026-12-21T09:00:00+09:00"
+    },
+    {
+      "reply_id": "r-0910",
+      "post_url": "https://blog.naver.com/demo-blog/101",
+      "comment_id": "c-0910",
+      "text": "질문 주셔서 감사해요.",
+      "status": "unknown",
+      "started_at": "2026-12-21T09:10:00+09:00"
+    }
+  ],
+  "results": [
+    {
+      "comment_id": "c-1001",
+      "post_url": "https://blog.naver.com/demo-blog/101",
+      "classification": "question",
+      "candidates_rejected": [
+        {
+          "candidate": "질문 고마워, 그건 나중에 알려줄게",
+          "reason": "comment_polite_guard"
+        }
+      ],
+      "draft": {
+        "text": "그 부분은 미리보기 단계에서 preview.png로 만들고 승인 뒤에 공식 경로로 발행해요.",
+        "markup_stripped": true
+      },
+      "approval": {
+        "wrong_digest": "af88b4aaf155b9576e6a6742c05f9583a5a50a077f0a7b2799d0a90e95fbc1cf",
+        "wrong_digest_check": "digest_mismatch",
+        "missing_check": "not_approved",
+        "digest": "306d55ac01074284746a1b53066ffe6c3c248d2e231e22432b7aef5ab47176e1",
+        "correct_check": null
+      },
+      "gate_checks": [
+        {
+          "at": "2026-12-21T12:00:00+09:00",
+          "once_only": null,
+          "limit": null,
+          "counted_today": 2,
+          "result": "allowed"
+        }
+      ],
+      "new_comment_check": {
+        "status": "posted",
+        "posted_comment_id": "c-1200",
+        "matched_new_entry": true
+      },
+      "status": "posted",
+      "posted_comment_id": "c-1200"
+    },
+    {
+      "comment_id": "c-1002",
+      "post_url": "https://blog.naver.com/demo-blog/101",
+      "classification": "praise",
+      "candidates_rejected": [],
+      "draft": {
+        "text": "감사합니다! 남은 단계도 천천히 확인해 보세요.",
+        "markup_stripped": false
+      },
+      "approval": {
+        "wrong_digest": "361a3f38492d13bb4a413d0c3736c144cab7aecc911ed73632941a9ac7d14e73",
+        "wrong_digest_check": "digest_mismatch",
+        "missing_check": "not_approved",
+        "digest": "471cee4378a4c18ba6f73742d50f29d51f51cbb8b57473872540a97c2fecea9b",
+        "correct_check": null
+      },
+      "gate_checks": [
+        {
+          "at": "2026-12-21T09:11:00+09:00",
+          "once_only": null,
+          "limit": "comment_interval_not_elapsed",
+          "counted_today": 2,
+          "result": "comment_interval_not_elapsed"
+        },
+        {
+          "at": "2026-12-21T12:06:00+09:00",
+          "once_only": null,
+          "limit": "comment_daily_cap_reached",
+          "counted_today": 3,
+          "result": "comment_daily_cap_reached"
+        }
+      ],
+      "status": "blocked",
+      "reason": "comment_daily_cap_reached"
+    },
+    {
+      "comment_id": "c-1003",
+      "post_url": "https://blog.naver.com/demo-blog/101",
+      "classification": "spam",
+      "status": "skipped",
+      "reason": "comment_spam_skipped"
+    }
+  ],
+  "once_only_check": {
+    "post_url": "https://blog.naver.com/demo-blog/101",
+    "comment_id": "c-0910",
+    "result": "comment_outcome_unknown"
+  },
+  "summary": {
+    "total_comments": 3,
+    "question": 1,
+    "praise": 1,
+    "spam": 1,
+    "skipped_spam": 1,
+    "drafts": 2,
+    "posted": 1,
+    "blocked": 1,
+    "once_only_blocked": 1,
+    "counted_today_initial": 2,
+    "counted_today_final": 3,
+    "final_limit_reason": "comment_daily_cap_reached"
+  }
+}
