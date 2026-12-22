@@ -125,7 +125,7 @@ python3 -m unittest tests.test_topic_naver_blog_automation -v
 
 공개 키트 v0.3을 실제 always-on 서버(Oracle Cloud A1, Ubuntu 24.04)의 전용 Chrome 프로필에 loopback CDP로 연결해 실행한 기록입니다. 개인 계정·블로그 식별 정보·비밀값은 싣지 않으며, 테스트 글은 비공개로 발행해 확인한 뒤 삭제했습니다.
 
-- `selfcheck` 오프라인: `ok=19 fail=0 skip=4 info=1`, `login-check`: `logged_in`, `selfcheck --live`: `ok=26 fail=0 info=1`
+- `selfcheck` 오프라인: `ok=19 fail=0 skip=4 info=1`, `login-check`: `logged_in`, `selfcheck --live`: `ok=26 fail=0 skip=1 info=1`(편집기 준비 확인 `publish.editor_ready` 포함)
 - 데모 RSS 피드 3건 수집·선별 → 한국어 초안(LLM) → `check` 통과
 - 다중 블록(소제목·인용·표·구분선) 리허설은 `editor_control_missing`으로 fail-closed 중단 — 실제 SmartEditor 도구 선택자는 아직 mock 전용입니다.
 - 텍스트 2문단 비공개 테스트 글: `rehearse` → `publish`(비공개) → `verify`(verified). 이 과정에서 실제 SmartEditor의 연속 텍스트 묶임과 PostView 외부 페이지 태그 위치를 발견해 수정했습니다.
