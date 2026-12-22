@@ -20,7 +20,7 @@
 | 3시간 범위 | 연습 예제로 페르소나·댓글 게이트·노출·성장 리포트를 한 번 돌려 본 뒤, 구매자의 글감·댓글·검색어 예시로 같은 산출물 한 세트를 만듭니다. 완성 기준: 승인 digest와 상한을 통과한 답글만 게시로 남고 검색 노출 순위·성장 리포트가 내 컴퓨터에 남는다. 수업이 끝나기 전에 결과물을 구매자 본인의 git 저장소에 올리고, 강의용 계정은 로그아웃합니다. |
 | 그다음 단계 | 본인 AI 구독을 하나 만들고, 수업에서 올려 둔 git 저장소를 받아 그대로 이어서 만듭니다. 그 뒤 공개 키트(naver-blog-automation)를 본인 블로그 전용 Chrome 프로필에서 `--rehearse`로 먼저 확인하고, 실제 LLM 초안과 발행 결과 되읽기를 연결합니다. |
 | 배우는 개념 | 결정론적 페르소나 추출, 댓글 분류와 승인 digest, 일일 상한과 최소 간격(once-only·unknown), 검색 노출 순위 파싱, 성장 스냅샷·리포트, Fail-Closed 발행 |
-| 주의할 점 | 공개 키트도 실제 네이버 화면에서는 아직 미검증이며 로컬 모의 fixture로만 검증되었습니다. 자동 팔로우·대량 댓글은 없고, 댓글 답글은 사람 승인과 상한(하루 10건·최소 5분·대기 50건)을 거쳐야 합니다. 발행 기본값은 비공개이고 글당 한 번만 시도하며 자동 재시도하지 않습니다. 실제 발행은 전용 Chrome 프로필(CDP)을 쓰며 플랫폼 약관과 위험은 사용자 책임입니다. 비밀값·쿠키·브라우저 프로필·실제 블로그 아이디는 저장소에 넣지 않습니다. |
+| 주의할 점 | 이 저장소의 작은 버전은 네트워크·계정 없이 도는 연습용입니다. 공개 키트는 2026-12-22 Oracle A1에서 비공개 비텍스트 블록(소제목·인용·구분선·표·이미지+캡션) 발행·되읽기와 실제 댓글 수집·게시·검증을 확인했지만 공개 발행과 성장/페르소나 라이브 LLM은 미검증입니다. 자동 팔로우·대량 댓글은 없고, 댓글 답글은 사람 승인과 상한(하루 10건·최소 5분·대기 50건)을 거쳐야 합니다. 발행 기본값은 비공개이고 글당 한 번만 시도하며 자동 재시도하지 않습니다. 실제 발행은 전용 Chrome 프로필(CDP)을 쓰며 플랫폼 약관과 위험은 사용자 책임입니다. 비밀값·쿠키·브라우저 프로필·실제 블로그 아이디는 저장소에 넣지 않습니다. |
 | 구성도·예시 | 실제 시스템 구성도(19블록 공개 키트 기준), `sample/preview.png`, `sample/persona.json`, `sample/comment-gate.json`, `sample/exposure.json`, `sample/growth.md`, `sample/steps/` 5장 |
 
 ## 실제 시스템 구성도
@@ -119,9 +119,25 @@ python3 topics/naver-blog-automation/run.py
 python3 -m unittest tests.test_topic_naver_blog_automation -v
 ```
 
-- 공개 키트 원본: [hwanginhyeok/naver-blog-automation](https://github.com/hwanginhyeok/naver-blog-automation) (v0.3.0, MIT)
+- 공개 키트 원본: [hwanginhyeok/naver-blog-automation](https://github.com/hwanginhyeok/naver-blog-automation) (v0.4.0, MIT)
 
-## 실제 서버 라이브 시연 (2026-12-22, Oracle A1)
+## 실제 서버 라이브 시연 — v0.4 비텍스트 블록·댓글 (2026-12-22, Oracle A1)
+
+같은 서버에서 실제 SmartEditor 비텍스트 블록과 실제 PostView 댓글 DOM을 검증했습니다. 식별 정보는 가리고 테스트 글·댓글은 삭제했습니다.
+
+- 비공개 테스트 글: 소제목, 인용 line+출처와 corner, 구분선, 3×2 표, 이미지+캡션을 실제 SmartEditor에서 조판 → `publish`(비공개) → `verify`(verified). 되읽기 비교에 이미지 캡션도 포함하고, 테스트 글은 삭제했습니다.
+- 실제 댓글: 자기 공개 테스트 글에 남긴 자기 댓글을 `comments collect` → LLM 초안 → digest 승인 → `--rehearse` → 게시 → `verify`(verified)로 확인했습니다. 되읽기는 새 답글의 부모 댓글이 의도한 대상인지도 확인하며, 공개 테스트 글과 댓글은 삭제했습니다.
+- 공개 발행과 성장/페르소나 라이브 LLM 호출은 아직 미검증입니다.
+
+![비공개 리허설 영수증 — 이미지 캡션과 인용 corner](sample/live-demo/v04-editor-rehearsed.png)
+
+![되읽기 영수증 — 전체 블록(광고 영역 제외)](sample/live-demo/v04-postview-content.png)
+
+![댓글 되읽기 영수증 — 테스트 댓글과 키트가 게시한 답글(식별 정보 가림)](sample/live-demo/v04-comments-verify.png)
+
+자세한 기록: [공개 키트 docs/live-demo.md](https://github.com/hwanginhyeok/naver-blog-automation/blob/main/docs/live-demo.md).
+
+## 실제 서버 라이브 시연 — v0.3 (2026-12-22, Oracle A1) (2026-12-22, Oracle A1)
 
 공개 키트 v0.3을 실제 always-on 서버(Oracle Cloud A1, Ubuntu 24.04)의 전용 Chrome 프로필에 loopback CDP로 연결해 실행한 기록입니다. 개인 계정·블로그 식별 정보·비밀값은 싣지 않으며, 테스트 글은 비공개로 발행해 확인한 뒤 삭제했습니다.
 
@@ -153,9 +169,9 @@ python3 -m unittest tests.test_topic_naver_blog_automation -v
 
 ## 주의할 점
 
-- 공개 키트의 텍스트 글 비공개 발행·되읽기는 2026-12-21(맥)과 2026-12-22(Oracle A1 서버)에 실제 네이버에서 확인했고,
-  검색 노출 읽기 전용 확인도 2026-12-22에 순위를 기록했습니다. **공개 발행, 소제목·인용·표·구분선·이미지 블록,
-  댓글 라이브 경로는 아직 미검증**이며, 실제 사용 전 자기 블로그에서 `--rehearse`로 먼저 확인하세요.
+- 공개 키트의 비공개 발행·되읽기(텍스트와 소제목·인용·구분선·표·이미지+캡션), 실제 댓글 수집·게시·검증,
+  검색 노출 읽기 전용 확인은 2026-12-22(Oracle A1 서버)에 실제 네이버에서 확인했습니다. **공개 발행과 성장/페르소나
+  라이브 LLM 호출은 아직 미검증**이며, 실제 사용 전 자기 블로그에서 `--rehearse`로 먼저 확인하세요.
 - 자동 팔로우·언팔로우·대량 댓글·자동 방문은 없습니다. 댓글 답글은 사람 승인과 상한을 거치며, 교류(`engagement`)는 계획 제안만 합니다.
 - 실제 발행은 기본 비공개이고 글당 한 번만 시도하며 자동 재시도하지 않습니다. 전용 Chrome 프로필(CDP)을 사용하므로 네이버 약관과 계정 위험은 사용자 책임입니다. 공식 API가 아닌 화면 조작 방식이라는 점을 알고 본인 책임으로만 쓰세요.
 - 이 저장소의 작은 버전은 `demo-blog` 같은 가상 값만 쓰고 네트워크·계정·비밀값을 전혀 다루지 않습니다. 실제 운영에서도 API 키·쿠키·브라우저 프로필·실제 블로그 아이디는 저장소에 커밋하지 마세요.
