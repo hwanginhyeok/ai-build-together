@@ -119,7 +119,24 @@ python3 topics/naver-blog-automation/run.py
 python3 -m unittest tests.test_topic_naver_blog_automation -v
 ```
 
-- 공개 키트 원본: [hwanginhyeok/naver-blog-automation](https://github.com/hwanginhyeok/naver-blog-automation) (v0.2.0, MIT)
+- 공개 키트 원본: [hwanginhyeok/naver-blog-automation](https://github.com/hwanginhyeok/naver-blog-automation) (v0.3.0, MIT)
+
+## 실제 서버 라이브 시연 (2026-12-22, Oracle A1)
+
+공개 키트 v0.3을 실제 always-on 서버(Oracle Cloud A1, Ubuntu 24.04)의 전용 Chrome 프로필에 loopback CDP로 연결해 실행한 기록입니다. 개인 계정·블로그 식별 정보·비밀값은 싣지 않으며, 테스트 글은 비공개로 발행해 확인한 뒤 삭제했습니다.
+
+- `selfcheck` 오프라인: `ok=19 fail=0 skip=4 info=1`, `login-check`: `logged_in`, `selfcheck --live`: `ok=26 fail=0 info=1`
+- 데모 RSS 피드 3건 수집·선별 → 한국어 초안(LLM) → `check` 통과
+- 다중 블록(소제목·인용·표·구분선) 리허설은 `editor_control_missing`으로 fail-closed 중단 — 실제 SmartEditor 도구 선택자는 아직 mock 전용입니다.
+- 텍스트 2문단 비공개 테스트 글: `rehearse` → `publish`(비공개) → `verify`(verified). 이 과정에서 실제 SmartEditor의 연속 텍스트 묶임과 PostView 외부 페이지 태그 위치를 발견해 수정했습니다.
+- 검색 노출 읽기 전용 확인: 공개 글 순위 `4 / top 30`
+- 댓글 라이브 수집은 실제 댓글 DOM 선택자가 없어 0건으로 남았고 미검증입니다.
+
+![비공개 리허설 영수증 — 실제 SmartEditor](sample/live-demo/editor-rehearsed.png)
+
+![되읽기 영수증 — 실제 PostView 비공개 글(식별 정보 가림)](sample/live-demo/postview-verified.png)
+
+자세한 명령·결과·미검증 목록: [공개 키트 라이브 기록](https://github.com/hwanginhyeok/naver-blog-automation/blob/main/docs/live-demo.md).
 
 ## 홈페이지
 
@@ -136,8 +153,9 @@ python3 -m unittest tests.test_topic_naver_blog_automation -v
 
 ## 주의할 점
 
-- 공개 키트 v0.1~v0.2의 페르소나·댓글·노출·성장·교류 기능은 로컬 모의 fixture와 가짜 전송으로만 검증됐습니다.
-  **실제 네이버 화면에서의 라이브 발행·댓글 게시는 아직 미검증**이며, 실제 사용 전 자기 블로그에서 `--rehearse`로 먼저 확인하세요.
+- 공개 키트의 텍스트 글 비공개 발행·되읽기는 2026-12-21(맥)과 2026-12-22(Oracle A1 서버)에 실제 네이버에서 확인했고,
+  검색 노출 읽기 전용 확인도 2026-12-22에 순위를 기록했습니다. **공개 발행, 소제목·인용·표·구분선·이미지 블록,
+  댓글 라이브 경로는 아직 미검증**이며, 실제 사용 전 자기 블로그에서 `--rehearse`로 먼저 확인하세요.
 - 자동 팔로우·언팔로우·대량 댓글·자동 방문은 없습니다. 댓글 답글은 사람 승인과 상한을 거치며, 교류(`engagement`)는 계획 제안만 합니다.
 - 실제 발행은 기본 비공개이고 글당 한 번만 시도하며 자동 재시도하지 않습니다. 전용 Chrome 프로필(CDP)을 사용하므로 네이버 약관과 계정 위험은 사용자 책임입니다. 공식 API가 아닌 화면 조작 방식이라는 점을 알고 본인 책임으로만 쓰세요.
 - 이 저장소의 작은 버전은 `demo-blog` 같은 가상 값만 쓰고 네트워크·계정·비밀값을 전혀 다루지 않습니다. 실제 운영에서도 API 키·쿠키·브라우저 프로필·실제 블로그 아이디는 저장소에 커밋하지 마세요.
