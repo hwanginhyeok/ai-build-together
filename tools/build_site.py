@@ -103,6 +103,8 @@ TOPICS = [
      "blurb": "업무 카드 → 격리 워커(worktree) → 비밀 검사 → 병합 → 종 알림 업무판"},
 ]
 
+LESSON_COUNT = sum(1 for topic in TOPICS if topic.get("part") != 9)
+
 EXAMPLES = [
     {"slug": "service", "title": "예약 웹서비스", "blurb": "남들도 쓰는 사이트 — 폼 + 목록 한 장"},
     {"slug": "personal-app", "title": "지출 기록 앱", "blurb": "나만 쓰는 도구 — 터미널 명령"},
@@ -914,7 +916,7 @@ def build_home(out):
 <div class="grid">
   <a class="card" href="concepts/"><h3>개념부터</h3><p>AI 산업의 다섯 층, LLM 작동 방식, 모델 부르는 법, 회사와 가격, 싸게 쓰는 법을 5개 페이지로.</p></a>
   <a class="card" href="build-types.html"><h3>무엇을 만들고 싶은가</h3><p>서비스 · 나만의 앱 · 자동화 · 쇼츠 · 트레이딩 봇 · 그 밖 — 유형을 고르면 맞는 예제와 주제로 안내합니다.</p></a>
-  <a class="card" href="topics/"><h3>주제 13선</h3><p>실제로 만들어 둔 시스템 13개. 구성도 · 결과물 · 코드 · 작은 실행 버전을 주제별로.</p></a>
+  <a class="card" href="topics/"><h3>주제 %d선 + 9부 도구 상자</h3><p>실제로 만들어 둔 시스템 %d개와 도구 상자 카드. 구성도 · 결과물 · 코드 · 작은 실행 버전을 주제별로.</p></a>
 </div>
 
 <div class="cta">
@@ -934,10 +936,10 @@ def build_home(out):
 <pre><code>python3 -m unittest discover -s tests -t .   # 테스트 전체
 python3 topics/agent-team/run.py             # 주제 하나를 명령 한 줄로 실행</code></pre>
 <p class="muted">저장소: <a href="https://github.com/hwanginhyeok/ai-build-together">github.com/hwanginhyeok/ai-build-together</a></p>
-"""
+""" % (LESSON_COUNT, LESSON_COUNT)
     write_text(out / "index.html",
                page_html(docs_dir, SITE_TITLE + " — 무료 공개 강의자료",
-                         "AI로 만들고 싶은 것 하나를 같이 만드는 1:1 수업의 공개 강의자료. 개념·주제 13선·예제·출처.",
+                         "AI로 만들고 싶은 것 하나를 같이 만드는 1:1 수업의 공개 강의자료. 개념·주제 %d선·예제·출처." % LESSON_COUNT,
                          content, "home"))
 
 
@@ -1024,21 +1026,22 @@ def build_topics(out):
                          % (esc_attr(href), esc(topic["title"]), esc(topic["blurb"])))
         groups_html.append('<h2 class="section-h">%s</h2><div class="grid">%s</div>'
                            % (esc(group), "".join(cards)))
-    content = ('<h1>주제 13선</h1>'
-               '<p class="lead">수업에서 같이 만들어 볼 수 있는 시스템 13개입니다. 각 주제는 같은 틀을 따릅니다 — '
+    content = ('<h1>주제 %d선 + 9부 도구 상자</h1>'
+               '<p class="lead">수업에서 같이 만들어 볼 수 있는 시스템 %d개와 9부 도구 상자입니다. 각 주제는 같은 틀을 따릅니다 — '
                '한 줄 설명 → 프로젝트 요약표 → 실제 시스템 구성도 → 결과물 → 코드 → 홈페이지 → 개념 → 주의.</p>'
                '<p>작은 버전은 모두 표준 라이브러리만으로 명령 한 줄에 돌아갑니다. 결과물 사본은 각 주제의 <code>sample/</code>에 있습니다.</p>'
                '<div class="cta"><h3>한눈에 보는 요약표</h3>'
-               '<p>열세 주제를 제목·한 줄 개요·결과물·필요한 것·난이도·예상 비용으로 한 표에 모았습니다. '
+               '<p>수업 주제 %d선과 9부 도구 상자를 제목·한 줄 개요·결과물·필요한 것·난이도·예상 비용으로 한 표에 모았습니다. '
                '<a href="%s">주제 요약표 열기 →</a></p></div>'
-               % esc_attr(rel_link(docs_dir, "topics/summary/"))
+               % (LESSON_COUNT, LESSON_COUNT, LESSON_COUNT,
+                  esc_attr(rel_link(docs_dir, "topics/summary/")))
                + "".join(groups_html) +
                '<p class="muted" style="margin-top:28px;">거래 그룹 두 주제는 <strong>소프트웨어 만들기 연습이며 투자 조언이 아닙니다.</strong> '
                '데이터는 전부 가상입니다. 유형별 기본 예제는 <a href="%s">예제</a>에 있습니다.</p>'
                % esc_attr(rel_link(docs_dir, "examples/")))
     write_text(out / "topics" / "index.html",
-               page_html(docs_dir, "주제 13선 — " + SITE_TITLE,
-                         "취업·콘텐츠·발행·AI 팀·거래·서비스·종합으로 묶은 실제 시스템 13선.",
+               page_html(docs_dir, "주제 %d선 + 9부 도구 상자 — " % LESSON_COUNT + SITE_TITLE,
+                         "취업·콘텐츠·발행·AI 팀·거래·서비스·종합으로 묶은 실제 시스템 %d선과 9부 도구 상자." % LESSON_COUNT,
                          content, "topics"))
 
     order = [t["slug"] for t in TOPICS]
@@ -1089,7 +1092,7 @@ def build_summary(out):
     body = convert_markdown(md, resolver, "topics/SUMMARY.md")
     write_text(out / "topics" / "summary" / "index.html",
                page_html(docs_dir, "주제 요약표 — " + SITE_TITLE,
-                         "열세 주제의 제목·한 줄 개요·결과물·필요한 것·난이도·예상 비용을 한 표에.",
+                         "수업 주제 %d선과 9부 도구 상자의 제목·한 줄 개요·결과물·필요한 것·난이도·예상 비용을 한 표에." % LESSON_COUNT,
                          body, "topics"))
 
 
@@ -1115,9 +1118,9 @@ def build_examples(out):
         resolver = Resolver("example", "examples/%s" % slug, "examples/%s" % slug)
         body = convert_markdown(md, resolver, "examples/%s/README.md" % slug)
         pager = ('<nav class="pager"><a href="%s">← 예제 목록</a>'
-                 '<a href="%s">주제 13선 →</a></nav>'
+                 '<a href="%s">주제 %d선 →</a></nav>'
                  % (esc_attr(rel_link("examples/%s" % slug, "examples/")),
-                    esc_attr(rel_link("examples/%s" % slug, "topics/"))))
+                    esc_attr(rel_link("examples/%s" % slug, "topics/")), LESSON_COUNT))
         write_text(out / "examples" / slug / "index.html",
                    page_html("examples/%s" % slug, item["title"] + " — " + SITE_TITLE,
                              item["blurb"], body, "examples",
