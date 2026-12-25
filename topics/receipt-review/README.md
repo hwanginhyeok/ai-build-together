@@ -65,7 +65,7 @@ flowchart LR
 
 ## 홈페이지
 
-실제 서비스: [https://insungblog.vercel.app](https://insungblog.vercel.app)
+실제로 만들어 써 본 흐름을 수업용으로 줄인 예제입니다. 원래 서비스는 공개 가입을 받지 않습니다.
 
 ## 꼭 알아야 할 개념
 
